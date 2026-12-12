@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leadership Mavericks — Landing page</title>
+<meta name="description" content="Executive search. Independent thinking. Finding exceptional leaders with curiosity, conviction, and courage to look beyond the obvious.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leadership Mavericks">
+<meta property="og:title" content="Leadership Mavericks — Executive Search. Independent Thinking.">
+<meta property="og:description" content="Finding exceptional leaders with curiosity, conviction, and courage to look beyond the obvious.">
+<meta property="og:image" content="./assets/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Leadership Mavericks","description":"Executive search. Independent thinking.","logo":"./assets/logo.png","sameAs":[]}
+</script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFF4}
+/* Headings are one colour: emphasised words (<em class="lm-serif">, .lm-sig) take the heading's own font and colour */
+.lm-serif{font:inherit;font-style:normal;letter-spacing:inherit;color:inherit}
+:is(h1,h2,h3) .lm-sig{color:inherit}
+/* tint palette A (signal peach) */
+:root{--lm-wash:#FFE9DE;--lm-tint:#FFD9C7;--lm-strong:#FFC2A8;--lm-line:#F5C9B4;--lm-ph:#FFE0D2}
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1)}
+a{transition:color 150ms ease}
+a{color:#1B181A}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media (hover:hover) and (pointer:fine){
+a:hover{color:#C93617}
+.lm-primary:hover{background:#FC4E2B !important;color:#FFFFF4 !important}
+.lm-ghost:hover{background:rgba(255,255,255,.12) !important;color:#FFFFF4 !important}
+.lm-nav:hover{color:#C93617 !important;text-decoration:underline;text-underline-offset:6px}
+.lm-foot:hover{color:#FFFFF4 !important;text-decoration:underline;text-underline-offset:5px}
+.lm-mlink:hover{color:#FFFFF4 !important;background:rgba(255,255,255,.08)}
+}
+@keyframes lmRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes lmFade{from{opacity:0}to{opacity:1}}
+.lm-rise{animation:lmRise 600ms var(--ease-out) both}
+.lm-fade{animation:lmFade 700ms ease-out 150ms both}
+@media (prefers-reduced-motion: reduce){.lm-rise,.lm-fade{animation:none}}
+.lm-mobile{display:none !important}
+/* press feedback on every pill / round button */
+.lm-primary:active,.lm-ghost:active,.lm-press:active{transform:scale(.97)}
+.lm-press{transition:background-color 200ms ease,transform 160ms var(--ease-out)}
+/* arrows nudge toward where they point */
+.lm-primary svg,.lm-ghost svg,.lm-scard h3+svg,.lm-team-info a svg{transition:transform 200ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  .lm-primary:hover>svg[width="36"],.lm-ghost:hover>svg{transform:translateX(4px)}
+  .lm-scard:hover h3+svg{transform:translate(2px,-2px)}
+}
+/* accordion body + mobile menu enter */
+.lm-step-body{transition:opacity 250ms var(--ease-out),transform 250ms var(--ease-out)}
+#lm-mobile-menu{transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
+#lm-mobile-menu>a{transition:opacity 250ms var(--ease-out),transform 250ms var(--ease-out)}
+#lm-mobile-menu>a:nth-child(2){transition-delay:30ms}#lm-mobile-menu>a:nth-child(3){transition-delay:60ms}#lm-mobile-menu>a:nth-child(4){transition-delay:90ms}#lm-mobile-menu>a:nth-child(5){transition-delay:120ms}
+@starting-style{.lm-step-body{opacity:0;transform:translateY(-6px)}#lm-mobile-menu{opacity:0;transform:translateY(-8px)}#lm-mobile-menu>a{opacity:0;transform:translateY(-4px)}}
+@media (prefers-reduced-motion: reduce){
+  .lm-rise{animation-name:lmFade}
+  .lm-track{transition:none!important}
+  .lm-primary:active,.lm-ghost:active,.lm-press:active{transform:none}
+  .lm-primary svg,.lm-ghost svg,.lm-scard svg,.lm-team-info a svg{transform:none!important}
+  .lm-step-body,#lm-mobile-menu,#lm-mobile-menu>a{transform:none!important}
+}
+/* ---------- on-view reveals (only once JS has marked an element) ---------- */
+html.lm-js [data-reveal]{transition-property:opacity,transform,clip-path;transition-duration:700ms;transition-timing-function:var(--ease-out);transition-delay:calc(var(--d,0) * 70ms)}
+/* buttons whose inline style sets its own transition would otherwise pop in unstaggered */
+html.lm-js [data-reveal][style*="transition"]{transition-property:opacity,transform,clip-path!important;transition-duration:700ms!important;transition-timing-function:var(--ease-out)!important;transition-delay:calc(var(--d,0) * 70ms)!important}
+html.lm-js [data-reveal=up]:not([data-in]){opacity:0;transform:translateY(20px)}
+html.lm-js [data-reveal=fade]:not([data-in]){opacity:0}
+html.lm-js [data-reveal=right]:not([data-in]){opacity:0;transform:translateX(40px)}
+html.lm-js [data-reveal=pop]:not([data-in]){opacity:0;transform:scale(.94)}
+html.lm-js [data-reveal=rise]{transition-duration:900ms}
+html.lm-js [data-reveal=rise]:not([data-in]){opacity:0;transform:translateY(48px)}
+html.lm-js [data-reveal=wipe]{transition-duration:1000ms;transition-timing-function:var(--ease-in-out)}
+html.lm-js [data-reveal=wipe]:not([data-in]){clip-path:inset(100% 0 0 0)}
+html.lm-js [data-reveal=clipx]{transition-duration:1600ms;transition-timing-function:var(--ease-in-out)}
+html.lm-js [data-reveal=clipx]:not([data-in]){clip-path:inset(0 100% 0 0)}
+html.lm-js [data-reveal=grow]{transition-duration:600ms}
+html.lm-js [data-reveal=grow]:not([data-in]){transform:scaleY(0)}
+html.lm-js [data-reveal=draw] path{stroke-dasharray:1 1;transition:stroke-dashoffset 1400ms var(--ease-in-out)}
+html.lm-js [data-reveal=draw]:not([data-in]) path{stroke-dashoffset:1}
+html.lm-js [data-reveal=draw] path:nth-child(2){transition-delay:150ms}
+html.lm-js [data-reveal=draw] path:nth-child(3){transition-delay:300ms}
+html.lm-js [data-reveal=draw] path:nth-child(4){transition-delay:450ms}
+@keyframes lmPulse{from{transform:scale(1);opacity:.6}to{transform:scale(2.2);opacity:0}}
+@keyframes lmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+/* v2 section signatures */
+.lm-fade img{animation:lmFloat 7s ease-in-out 1.2s 2}
+/* story timeline: dot lands, line draws to the next chapter */
+html.lm-js [data-reveal=timeline]>span:first-child{transition:transform 500ms var(--ease-out);transition-delay:calc(var(--d,0) * 220ms)}
+html.lm-js [data-reveal=timeline]>span:last-child{transform-origin:left center;transition:transform 900ms var(--ease-in-out);transition-delay:calc(var(--d,0) * 220ms + 150ms)}
+html.lm-js [data-reveal=timeline]:not([data-in])>span:first-child{transform:scale(0)}
+html.lm-js [data-reveal=timeline]:not([data-in])>span:last-child{transform:scaleX(0)}
+/* route (02 How we do it): a dot travels the dotted route, stops land as it reaches them,
+   the detour branches off, the compass finds north, and the flag goes up on arrival. Plays once. */
+@keyframes lmDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes lmLand{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes lmTravel{0%{offset-distance:0%;opacity:1}92%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes lmNeedle{0%{transform:rotate(-200deg)}55%{transform:rotate(24deg)}75%{transform:rotate(-10deg)}90%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+@keyframes lmUnfurl{0%{transform:scaleX(0)}70%{transform:scaleX(1.08)}100%{transform:scaleX(1)}}
+.lm-route-reveal,.lm-branch-reveal,.lm-route-pole,.lm-route-dial{stroke-dasharray:1 2}
+.lm-route-start,.lm-route-stop,.lm-route-needle{transform-box:fill-box;transform-origin:center}
+.lm-route-flag{transform-box:fill-box;transform-origin:left center}
+.lm-route-dot{opacity:0;offset-path:path('M20 220 C90 220 80 140 150 140 S220 210 260 170 S230 60 290 70 S360 120 380 60');offset-rotate:0deg}
+@media (prefers-reduced-motion: no-preference){
+  html.lm-js .lm-route:not([data-in]) :is(.lm-route-reveal,.lm-branch-reveal,.lm-route-pole,.lm-route-dial){stroke-dashoffset:1}
+  html.lm-js .lm-route:not([data-in]) :is(.lm-route-start,.lm-route-stop,.lm-route-needle){transform:scale(0)}
+  html.lm-js .lm-route:not([data-in]) .lm-route-flag{transform:scaleX(0)}
+  html.lm-js .lm-route[data-in] .lm-route-dial{animation:lmDraw 900ms var(--ease-in-out) both}
+  html.lm-js .lm-route[data-in] .lm-route-needle{animation:lmNeedle 1400ms var(--ease-out) 150ms both}
+  html.lm-js .lm-route[data-in] .lm-route-start{animation:lmLand 450ms var(--ease-out) both}
+  html.lm-js .lm-route[data-in] .lm-route-reveal{animation:lmDraw 1800ms cubic-bezier(.37,0,.63,1) 250ms both}
+  html.lm-js .lm-route[data-in] .lm-route-stop{animation:lmLand 450ms var(--ease-out) var(--at) both}
+  html.lm-js .lm-route[data-in] .lm-branch-reveal{animation:lmDraw 700ms var(--ease-in-out) 960ms both}
+  html.lm-js .lm-route[data-in] .lm-route-pole{animation:lmDraw 350ms var(--ease-out) 2050ms both}
+  html.lm-js .lm-route[data-in] .lm-route-flag{animation:lmUnfurl 500ms var(--ease-out) 2350ms both}
+  @supports (offset-distance:0%){
+    html.lm-js .lm-route[data-in] .lm-route-dot{animation:lmTravel 1800ms cubic-bezier(.37,0,.63,1) 250ms both}
+  }
+}
+/* team: photo by default, the illustrated avatar crossfades in on hover or keyboard focus */
+.lm-team-illo{opacity:0;transform:scale(.96)}
+.lm-team-photo,.lm-team-illo{transition:opacity 300ms var(--ease-out),transform 400ms var(--ease-out)!important}
+.lm-team>article:focus-within .lm-team-photo,.lm-team>article.lm-swap .lm-team-photo{opacity:0}
+.lm-team>article:focus-within .lm-team-illo,.lm-team>article.lm-swap .lm-team-illo{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){
+  .lm-team>article:hover .lm-team-photo{opacity:0;transform:scale(1.04)}
+  .lm-team>article:hover .lm-team-illo{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion: reduce){.lm-team-photo,.lm-team-illo{transform:none!important}}
+/* team: the name opens the partner page; the whole card is the hit area */
+.lm-team>article{position:relative}
+.lm-team-link::after{content:"";position:absolute;inset:0;z-index:1}
+.lm-team-info a[aria-label],.lm-email{position:relative;z-index:2}
+/* dark cards turn white on hover (or keyboard focus); text flips to ink */
+.lm-team>article,.lm-team-info,.lm-team-info *{transition:background-color 250ms ease,color 200ms ease,border-color 200ms ease}
+.lm-team>article:focus-within,.lm-team>article.lm-swap{background:#FFFFFF!important}
+.lm-team>article:focus-within .lm-team-info :is(h3,a,p),.lm-team>article.lm-swap .lm-team-info :is(h3,a,p){color:#1B181A!important}
+.lm-team>article:focus-within .lm-email,.lm-team>article.lm-swap .lm-email{border-top-color:rgba(27,24,26,.12)!important}
+@media (hover:hover) and (pointer:fine){
+  .lm-team>article:hover{background:#FFFFFF!important}
+  .lm-team>article:hover .lm-team-info :is(h3,a,p){color:#1B181A!important}
+  .lm-team>article:hover .lm-email{border-top-color:rgba(27,24,26,.12)!important}
+  .lm-team>article:hover .lm-team-info a:hover{text-decoration:underline;text-underline-offset:4px}
+}
+.lm-email-short{display:none}
+/* clients: 10 logos, two rows of five; two a row on phones */
+.lm-logos{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:640px){.lm-logos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* review marker: a red dot after any copy still to be replaced (set todo: true on the item). Remove before launch. */
+.lm-todo{display:inline-block;width:12px;height:12px;margin-left:10px;border-radius:999px;background:#E5141B;box-shadow:0 0 0 3px rgba(229,20,27,.25);vertical-align:middle}
+/* each cell holds three clients; JS sets data-i (showing) and data-p (leaving). The leaving face tips back,
+   then the next one swings down into place. Without JS the first face shows. */
+.lm-flip{position:relative;overflow:hidden;perspective:600px}
+.lm-flip-f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;backface-visibility:hidden;transform:rotateX(90deg);opacity:0;transition:none}
+.lm-flip-f img{width:100%;max-width:160px;height:auto;display:block}
+.lm-wm{font-size:clamp(15px,1.5vw,20px);line-height:1.2;font-weight:600;letter-spacing:-0.015em;color:#1B181A;text-align:center;text-wrap:balance}
+.lm-flip:not([data-i])>.lm-flip-f:nth-child(1),
+.lm-flip[data-i="0"]>.lm-flip-f:nth-child(1),.lm-flip[data-i="1"]>.lm-flip-f:nth-child(2),.lm-flip[data-i="2"]>.lm-flip-f:nth-child(3){transform:none;opacity:1;transition:transform 420ms var(--ease-out) 260ms,opacity 0s linear 260ms}
+.lm-flip[data-p="0"]>.lm-flip-f:nth-child(1),.lm-flip[data-p="1"]>.lm-flip-f:nth-child(2),.lm-flip[data-p="2"]>.lm-flip-f:nth-child(3){transform:rotateX(-90deg);opacity:0;transition:transform 260ms cubic-bezier(.55,0,1,.45),opacity 0s linear 260ms}
+@media (prefers-reduced-motion: reduce){
+.lm-flip-f,.lm-flip[data-p]>.lm-flip-f{transform:none !important}
+.lm-flip[data-p="0"]>.lm-flip-f:nth-child(1),.lm-flip[data-p="1"]>.lm-flip-f:nth-child(2),.lm-flip[data-p="2"]>.lm-flip-f:nth-child(3){opacity:0;transition:opacity 300ms ease}
+.lm-flip[data-i="0"]>.lm-flip-f:nth-child(1),.lm-flip[data-i="1"]>.lm-flip-f:nth-child(2),.lm-flip[data-i="2"]>.lm-flip-f:nth-child(3){transition:opacity 300ms ease 300ms}
+}
+/* stats divider grows from the centre */
+html.lm-js .lm-hide-m[data-reveal]{transform-origin:center}
+/* hover details */
+@media (hover:hover) and (pointer:fine){
+  .lm-scard{transition:background-color 200ms ease}
+  .lm-scard:hover{background:var(--lm-strong)!important}
+  .lm-team>article{transition:transform 300ms var(--ease-out)}
+  .lm-team>article:hover{transform:translateY(-4px)}
+  .lm-team>article img{transition:transform 400ms var(--ease-out)}
+  .lm-team>article:hover img{transform:scale(1.04)}
+  .lm-logo-cell{transition:background-color 200ms ease}
+  .lm-logo-cell:hover{background:var(--lm-wash)}
+  .lm-logo-cell>div{transition:transform 250ms var(--ease-out)}
+  .lm-logo-cell:hover>div{transform:translateY(-2px)}
+  .lm-step-btn>span:nth-child(2){transition:transform 250ms var(--ease-out)}
+  .lm-step-btn:hover>span:nth-child(2){transform:translateX(6px)}
+  #story li>div:nth-child(2){transition:transform 300ms var(--ease-out)}
+  #story li:hover>div:nth-child(2){transform:translateY(-4px)}
+}
+@media (prefers-reduced-motion: reduce){
+  html.lm-js [data-reveal]{transform:none!important;clip-path:none!important;transition-property:opacity!important}
+  html.lm-js [data-reveal=draw] path{stroke-dashoffset:0!important;transition:none!important}
+  html.lm-js [data-reveal] *{animation:none!important}
+}
+@media (prefers-reduced-motion: reduce){
+  .lm-fade img{animation:none}
+  html.lm-js [data-reveal=timeline]>span{transform:none!important}
+}
+/* contact form (pre-footer) */
+.lm-field{display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:22px;font-weight:500;color:#1B181A}
+.lm-field input,.lm-field textarea{font:inherit;font-size:16px;font-weight:400;line-height:26px;color:#1B181A;background:transparent;border:0;border-bottom:1px solid #BDB6AB;border-radius:0;padding:12px 0;min-height:52px;box-sizing:border-box;width:100%;transition:border-color 200ms ease,box-shadow 200ms ease}
+.lm-field textarea{resize:vertical;min-height:120px}
+.lm-field input:focus,.lm-field textarea:focus{outline:none;border-bottom-color:#FC4E2B;box-shadow:0 1px 0 #FC4E2B}
+.lm-field-full{grid-column:1/-1}
+.lm-form,.lm-form-done{background:#1B181A;border-radius:8px;padding:clamp(24px,5vw,48px);box-sizing:border-box;width:100%;max-width:760px}
+.lm-form .lm-field{color:#FFFFF4}
+.lm-form .lm-field input,.lm-form .lm-field textarea{color:#FFFFF4;border-bottom-color:rgba(255,255,244,.35)}
+.lm-form .lm-field input:focus,.lm-form .lm-field textarea:focus{border-bottom-color:#FC4E2B}
+.lm-form>.lm-field-full>span{color:#A9A497!important}
+@keyframes lmDone{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lm-form-done{animation:lmDone 400ms var(--ease-out) both}
+@media (max-width: 640px){.lm-form{grid-template-columns:1fr!important;gap:24px!important}}
+@media (prefers-reduced-motion: reduce){.lm-form-done{animation-name:lmFade}}
+/* hero fits the first screen on desktop/tablet */
+@media (min-width: 641px){
+  .lm-hero-l{min-height:100vh!important;min-height:100svh!important;gap:clamp(24px,4vh,48px)!important;padding-bottom:clamp(40px,6vh,104px)!important}
+  .lm-hero-l h1{font-size:clamp(44px,min(5.6vw,9vh),80px)!important}
+  .lm-hero-l>div:last-child{gap:clamp(18px,2.8vh,28px)!important;margin-block:auto!important}
+  .lm-fade img{max-height:calc(100svh - 180px);width:auto!important;max-width:100%}
+}
+@media (max-width: 640px){
+.lm-desk,.lm-hide-m{display:none !important}
+.lm-mobile{display:flex !important}
+.lm-hero-l{min-height:0 !important;padding:24px 20px 56px !important;gap:0 !important}
+.lm-hero-r{padding:32px 20px 40px !important}
+.lm-h1{font-size:42px !important;line-height:1.08 !important}
+.lm-h2{font-size:36px !important;line-height:1.1 !important}
+.lm-cta-h{font-size:40px !important;line-height:1.08 !important}
+.lm-lead{font-size:17px !important;line-height:27px !important}
+.lm-full{width:100% !important;justify-content:space-between !important;box-sizing:border-box !important}
+.lm-sec{padding-top:80px !important;padding-bottom:80px !important}
+.lm-step-btn{gap:16px !important}
+.lm-step-body{padding:0 0 24px 44px !important;font-size:16px !important;line-height:26px !important}
+.lm-team{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}
+.lm-team-info{padding:14px 12px 4px !important}
+.lm-team-name{font-size:16px !important;line-height:22px !important}
+.lm-team-role{font-size:14px !important;line-height:20px !important}
+.lm-email{display:block !important;padding:12px 0 !important;font-size:13px !important;line-height:20px !important}
+.lm-email-full{display:none}
+.lm-email-short{display:inline-flex;align-items:center;gap:6px}
+footer address br{display:none}
+.lm-stats{flex-direction:column !important;gap:20px !important}
+.lm-stat-n{font-size:44px !important}
+.lm-foot-nav{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.lm-foot-nav a{display:flex !important;align-items:center;min-height:44px;box-sizing:border-box}
+.lm-logo-cell{height:96px !important;padding:16px !important}
+}
+
+/* services index: large names on the left, the active service's detail on the right (an accordion on phones) */
+.lm-svc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:repeat(4,auto) 1fr;column-gap:clamp(40px,7vw,112px)}
+.lm-svc-row{display:contents}
+.lm-svc-btn{--svc-lh:calc(clamp(24px,2.6vw,36px) * 1.15);grid-column:1;display:flex;align-items:flex-start;gap:0;width:100%;min-height:72px;padding:clamp(16px,1.8vw,24px) 0;background:transparent;border:0;border-top:1px solid #1B181A;color:#8A8378;font:inherit;text-align:left;cursor:pointer;transition:color 200ms ease}
+.lm-svc-row:nth-child(4) .lm-svc-btn{border-bottom:1px solid #1B181A}
+.lm-svc-btn[data-s=on]{color:#1B181A}
+.lm-svc-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+/* "Best when…" line: collapsed until the service is selected (or hovered on desktop) */
+.lm-svc-best-w{display:grid;grid-template-rows:0fr;overflow:hidden;opacity:0;transition:grid-template-rows 300ms var(--ease-out),opacity 200ms ease}
+.lm-svc-btn[data-s=on] .lm-svc-best-w{grid-template-rows:1fr;opacity:1}
+.lm-svc-name{font-size:clamp(24px,2.6vw,36px);line-height:1.15;font-weight:450;letter-spacing:-0.035em;text-wrap:balance}
+.lm-svc-best{display:block;min-height:0;overflow:hidden;padding-top:6px;font-size:17px;line-height:28px;font-weight:400;letter-spacing:0;color:#3A3A3F;max-width:44ch;text-wrap:pretty}
+.lm-svc-mark{flex:none;display:inline-flex;align-items:center;height:var(--svc-lh);width:0;margin-right:0;overflow:hidden;color:#FC4E2B;transition:width 300ms var(--ease-out),margin-right 300ms var(--ease-out)}
+.lm-svc-mark img{flex:none;display:block;width:clamp(20px,2vw,26px);height:auto;opacity:0;transform:translateX(-8px);transition:opacity 200ms ease,transform 300ms var(--ease-out)}
+.lm-svc-btn[data-s=on] .lm-svc-mark img{opacity:1;transform:none}
+.lm-svc-btn[data-s=on] .lm-svc-mark{width:clamp(20px,2vw,26px);margin-right:clamp(10px,1vw,14px)}
+.lm-svc-ico{display:none;flex:none;margin-top:calc((var(--svc-lh) - 18px) / 2);transition:transform 200ms var(--ease-out)}
+.lm-svc-d{grid-column:2;grid-row:1 / 6;align-self:start;display:flex;flex-direction:column;gap:16px;transition:opacity 300ms ease,visibility 0s linear 0s}
+.lm-svc-d[data-s=off]{opacity:0;visibility:hidden;transition:opacity 200ms ease,visibility 0s linear 200ms}
+/* review-only switch: a small dot at the image's top right flips between the original (hollow) and new (filled) illustrations; remove before launch */
+.lm-illo-dot{position:absolute;top:8px;right:8px;z-index:1;width:28px;height:28px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lm-illo-dot::before{content:"";width:12px;height:12px;border-radius:999px;box-sizing:border-box;border:2px solid #1B181A;background:#FC4E2B;transition:background-color 160ms ease,transform 160ms ease}
+.lm-illo-dot[data-v=old]::before{background:transparent}
+.lm-illo-dot:active::before{transform:scale(.85)}
+.lm-illo-dot:focus-visible{outline:2px solid #1B181A;outline-offset:0;border-radius:999px}
+.lm-svc-art{position:relative;aspect-ratio:4 / 3;border-radius:8px;overflow:hidden;background:var(--lm-tint);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.lm-svc-art img{width:92%;height:92%;object-fit:contain;display:block;transition:transform 450ms var(--ease-out)}
+.lm-svc-d[data-s=off] .lm-svc-art img{transform:scale(.96) translateY(6px)}
+.lm-svc-desc{margin:0;font-size:19px;line-height:30px;font-weight:400;color:#1B181A;text-wrap:pretty;max-width:52ch;white-space:pre-line}
+@media (hover:hover) and (pointer:fine){
+.lm-svc-btn:hover{color:#1B181A}
+.lm-svc-btn:hover .lm-svc-best-w{grid-template-rows:1fr;opacity:1}
+}
+.lm-svc-btn:focus-visible{outline:2px solid #1B181A;outline-offset:4px}
+@media (max-width: 900px){
+.lm-svc{grid-template-columns:minmax(0,1fr);grid-template-rows:none;border-bottom:1px solid #1B181A}
+.lm-svc-btn,.lm-svc-d{grid-column:1;grid-row:auto !important}
+.lm-svc-row:nth-child(4) .lm-svc-btn{border-bottom:0}
+.lm-svc-ico{display:block}
+.lm-svc-btn[data-s=on] .lm-svc-ico{transform:rotate(45deg)}
+.lm-svc-d{padding:0 0 32px}
+.lm-svc-d[data-s=off]{display:none}
+.lm-svc-art{aspect-ratio:16 / 10}
+.lm-svc-desc{font-size:19px;line-height:28px}
+}
+@media (prefers-reduced-motion: reduce){.lm-svc-mark,.lm-svc-mark img,.lm-svc-art img,.lm-svc-best-w{transition:none}.lm-svc-d[data-s=off] .lm-svc-art img{transform:none}}
+/* contextual CTA closing each section; every one points at the contact form */
+.lm-cta-row{width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.lm-cta-row p{margin:0;font-size:20px;line-height:28px;font-weight:450;letter-spacing:-0.015em;color:#1B181A;text-wrap:balance}
+.lm-cta-row.lm-cta-c{flex-direction:column;justify-content:center;text-align:center;gap:20px}
+.lm-cta-btn{display:inline-flex;align-items:center;gap:28px;min-height:52px;padding:0 22px 0 26px;border-radius:999px;background:#FFFFF4;color:#FC4E2B;box-shadow:inset 0 0 0 1px #FC4E2B;text-decoration:none;font-size:15px;font-weight:600;transition:background-color 200ms ease,transform 160ms var(--ease-out)}
+.lm-cta-d p{color:#FFFFF4}
+.lm-cta-d .lm-cta-btn{box-shadow:none}
+
+
+/* signal: focus words in headings. Darker signal on the beige sections keeps large-text contrast above 3:1 */
+.lm-sig{color:#FC4E2B}
+.lm-sig-d{color:#C93617}
+
+/* sector rotator in the capabilities headline: Inter, in the headline colour, scrolls up one sector at a time */
+.lm-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.lm-rot{display:block;width:max-content;max-width:100%;font:inherit;font-size:min(1em,6.4vw);letter-spacing:inherit;height:1.3em;margin-bottom:-.18em;overflow:hidden;color:inherit;white-space:nowrap}
+.lm-rot-in{display:flex;flex-direction:column;align-items:flex-start;transition:transform 650ms cubic-bezier(.65,0,.35,1)}
+.lm-rot-in>span{display:block;height:1.6em;line-height:1.3em}
+#capabilities .lm-rot{margin-left:auto;margin-right:auto}
+#capabilities .lm-rot-in{align-items:center}
+@media (prefers-reduced-motion: reduce){.lm-rot-in{transition:none}}
+
+/* ---------- apple-design refinements ---------- */
+/* anchors land below the sticky bar */
+section[id]{scroll-margin-top:72px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+
+/* sticky bar: a dark translucent layer that slides down once the hero has gone, and back up the same way */
+.lm-bar{position:fixed;top:0;left:0;right:0;z-index:50;transform:translateY(-100%);opacity:0;pointer-events:none;transition:transform 400ms var(--ease-drawer),opacity 250ms ease}
+.lm-bar[data-show]{transform:none;opacity:1;pointer-events:auto}
+.lm-bar-in{background:rgba(27,24,26,.72);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:0 1px 0 rgba(255,255,244,.08),0 8px 24px rgba(27,24,26,.12)}
+.lm-bar a.lm-bar-link{color:#D8D5C9;text-decoration:none;font-size:15px;font-weight:500;letter-spacing:.005em;padding:10px 12px}
+@media (hover:hover) and (pointer:fine){.lm-bar a.lm-bar-link:hover{color:#FFFFF4}}
+@media (prefers-reduced-motion: reduce){.lm-bar{transform:none;transition:opacity 200ms ease}}
+@media (prefers-reduced-transparency: reduce){.lm-bar-in{background:#1B181A;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast: more){.lm-bar-in{background:#1B181A;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 0 #FFFFF4}}
+
+
+/* press feedback on the remaining controls */
+.lm-step-btn>span:nth-child(3){transition:transform 160ms var(--ease-out),background-color 200ms ease,border-color 200ms ease,color 200ms ease}
+.lm-step-btn:active>span:nth-child(3){transform:scale(.9)}
+.lm-scard:active{transform:scale(.98)}
+.lm-scard{transition:background-color 200ms ease,transform 160ms var(--ease-out)}
+@media (prefers-reduced-motion: reduce){.lm-step-btn:active>span:nth-child(3),.lm-scard:active{transform:none}}
+
+/* inline validation: shown after someone leaves a field, not on submit */
+.lm-field[data-error]:has(:user-invalid)::after{content:attr(data-error);font-size:13px;line-height:18px;font-weight:500;color:#FF8A70}
+.lm-form .lm-field input:user-invalid,.lm-form .lm-field textarea:user-invalid{border-bottom-color:#FF8A70}
+</style>
+</helmet>
+<div id="top" style="font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-optical-sizing: auto; color: #1B181A; background: #FFFFF4; -webkit-font-smoothing: antialiased; overflow-x: hidden">
+
+<!-- STICKY BAR (appears after the hero) -->
+<div class="lm-bar">
+  <div class="lm-bar-in">
+    <div style="max-width: 1248px; margin: 0 auto; padding: 10px 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px">
+      <a href="#top" aria-label="Leadership Mavericks home" style="display: inline-flex; align-items: center; min-height: 44px">
+        <img src="./assets/logo.png" alt="" style="height: 32px; width: auto; display: block">
+      </a>
+      <div style="display: flex; align-items: center; gap: 8px">
+        <nav class="lm-desk" aria-label="Sections" style="display: flex; align-items: center">
+          <a class="lm-bar-link" href="#services">Services</a>
+          <a class="lm-bar-link" href="#team">About Us</a>
+        </nav>
+        <a class="lm-primary" href="#contact" style="margin-left: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #FFFFF4; color: #FC4E2B; text-decoration: none; font-size: 14px; font-weight: 600; transition: background-color 200ms ease, transform 160ms cubic-bezier(.23,1,.32,1)">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<header style="display: flex; flex-wrap: wrap">
+  <div class="lm-mobile" style="flex: 1 1 100%; flex-direction: column; background: #1B181A; color: #FFFFF4">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px">
+      <a href="#top" aria-label="Leadership Mavericks home" style="display: inline-flex; min-height: 44px; align-items: center">
+        <img src="./assets/logo.png" alt="Leadership Mavericks" style="height: 40px; width: auto; display: block">
+      </a>
+      <button type="button" class="lm-press" onClick="{{toggleMenu}}" aria-expanded="{{menuExpanded}}" aria-controls="lm-mobile-menu" aria-label="{{menuLabel}}" style="width: 48px; height: 48px; flex: none; border-radius: 999px; border: 1px solid rgba(255,255,255,.6); background: transparent; color: #FFFFF4; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </sc-if>
+        <sc-if value="{{menuClosed}}" hint-placeholder-val="{{true}}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>
+        </sc-if>
+      </button>
+    </div>
+    <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+      <nav id="lm-mobile-menu" aria-label="Mobile" style="display: flex; flex-direction: column; padding: 4px 20px 28px; border-top: 1px solid rgba(255,255,255,.25)">
+        <a class="lm-mlink" href="#team" onClick="{{closeMenu}}" style="min-height: 56px; display: flex; align-items: center; border-bottom: 1px solid rgba(255,255,255,.2); color: #D8D5C9; text-decoration: none; font-size: 20px; font-weight: 450; letter-spacing: -0.01em">About Us</a>
+        <a class="lm-mlink" href="#services" onClick="{{closeMenu}}" style="min-height: 56px; display: flex; align-items: center; border-bottom: 1px solid rgba(255,255,255,.2); color: #D8D5C9; text-decoration: none; font-size: 20px; font-weight: 450; letter-spacing: -0.01em">Services</a>
+        <a href="#contact" onClick="{{closeMenu}}" style="margin-top: 24px; min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #FFFFF4; color: #FC4E2B; text-decoration: none; font-size: 16px; font-weight: 600">Contact Us</a>
+      </nav>
+    </sc-if>
+  </div>
+  <div class="lm-hero-l" style="flex: 1 1 560px; min-width: 0; background: #1B181A; color: #FFFFF4; padding: 40px clamp(24px, 6vw, 96px) clamp(56px, 7vw, 104px); box-sizing: border-box; display: flex; flex-direction: column; gap: 96px; min-height: 760px">
+    <a class="lm-desk" href="#top" aria-label="Leadership Mavericks home" style="display: inline-flex; align-self: flex-start">
+      <img src="./assets/logo.png" alt="Leadership Mavericks" style="height: 48px; width: auto; display: block">
+    </a>
+    <div style="display: flex; flex-direction: column; gap: 28px; max-width: 560px; margin-top: auto">
+      <p class="lm-rise" style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.08em; color: #A9A497; animation-delay: 80ms"><span style="width: 32px; height: 1px; background: #A9A497"></span>EXECUTIVE SEARCH. INDEPENDENT THINKING</p>
+      <h1 class="lm-rise lm-h1" style="margin: 0; font-size: clamp(44px, 4.6vw, 66px); line-height: 1.06; font-weight: 450; letter-spacing: -0.035em; text-wrap: balance; animation-delay: 140ms">Great Leaders <em class="lm-serif">Don’t Fit a Template.</em></h1>
+      <p class="lm-rise lm-lead" style="margin: 0; font-size: 19px; line-height: 30px; font-weight: 400; color: #D8D5C9; max-width: 480px; text-wrap: pretty; animation-delay: 200ms">Finding exceptional leaders with curiosity, conviction, and courage to look beyond the obvious.</p>
+      <a class="lm-primary lm-rise lm-full" href="#contact" style="margin-top: 8px; align-self: flex-start; display: inline-flex; align-items: center; gap: 36px; min-height: 52px; padding: 0 22px 0 26px; border-radius: 999px; background: #FFFFF4; color: #FC4E2B; text-decoration: none; font-size: 15px; font-weight: 600; transition: background-color 200ms ease, transform 160ms cubic-bezier(.23,1,.32,1); animation-delay: 260ms">Find Your Next Mavericks
+        <svg width="36" height="12" viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5"></path></svg>
+      </a>    </div>
+  </div>
+
+  <div class="lm-hero-r" style="position: relative; flex: 1 1 560px; min-width: 0; padding: 28px clamp(24px, 6vw, 96px) 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; background: #FFFFF4">
+    <svg width="100%" height="100%" style="position: absolute; inset: 0; opacity: .5; pointer-events: none" aria-hidden="true">
+      <filter id="lmgrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix values="0 0 0 0 0.11  0 0 0 0 0.10  0 0 0 0 0.09  0 0 0 .09 0"></feColorMatrix></filter>
+      <rect width="100%" height="100%" filter="url(#lmgrain)"></rect>
+    </svg>
+    <nav class="lm-desk" aria-label="Primary" style="position: relative; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 4px">
+      <a class="lm-nav" href="#team" style="padding: 12px 14px; font-size: 15px; font-weight: 500; text-decoration: none; color: #1B181A">About Us</a>
+      <a class="lm-nav" href="#services" style="padding: 12px 14px; font-size: 15px; font-weight: 500; text-decoration: none; color: #1B181A">Services</a>
+      <a class="lm-nav" href="#contact" style="margin-left: 10px; padding: 12px 14px; font-size: 15px; font-weight: 500; text-decoration: none; color: #FC4E2B">Contact Us</a>
+    </nav>
+    <div class="lm-fade" style="position: relative; flex: 1; display: flex; align-items: center; justify-content: center">
+      <picture style="display: block; width: 100%; max-width: 560px">
+        <img src="./assets/hero.svg" alt="" width="1014" height="844" style="width: 100%; height: auto; display: block">
+      </picture>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 01 WHAT WE DO: a type index of the four services; the active one shows its detail -->
+<section id="services" class="lm-sec" style="padding: 136px 0 128px">
+  <div style="max-width: 1248px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(48px, 6vw, 80px)">
+    <div style="display: flex; flex-direction: column; gap: 20px; max-width: 720px">
+      <h2 class="lm-h2" style="margin: 0; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.08; font-weight: 450; letter-spacing: -0.03em; text-wrap: balance">The Right People Change <em class="lm-serif lm-serif-ink">Everything</em></h2>
+      <p class="lm-lead" style="margin: 0; font-size: 19px; line-height: 30px; color: #1B181A">Finding them? That’s where we come in.</p>
+    </div>
+
+    <div class="lm-svc">
+      <sc-for list="{{services}}" as="s" hint-placeholder-count="4">
+        <div class="lm-svc-row">
+          <button type="button" class="lm-svc-btn" data-s="{{s.state}}" aria-expanded="{{s.expanded}}" aria-controls="{{s.pid}}" onClick="{{s.pick}}" style="{{s.rowStyle}}">
+            <span class="lm-svc-mark" aria-hidden="true"><img src="{{s.icon}}" alt="" width="24" height="24"></span>
+            <span class="lm-svc-txt"><span class="lm-svc-name">{{s.name}}</span><span class="lm-svc-best-w"><span class="lm-svc-best">{{s.best}}</span></span></span>
+            <svg class="lm-svc-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          </button>
+          <div class="lm-svc-d" id="{{s.pid}}" data-s="{{s.state}}">
+            <div class="lm-svc-art">
+              <button type="button" class="lm-illo-dot" data-v="{{s.illoV}}" aria-label="{{s.illoLabel}}" title="{{s.illoLabel}}" onClick="{{s.illoToggle}}"></button>
+              <img src="{{s.img}}" alt="{{s.alt}}" width="450" height="450" loading="lazy">
+            </div>
+            <p class="lm-svc-desc">{{s.desc}}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div class="lm-cta-row">
+      <p>Not sure which kind of search fits your role?</p>
+      <a class="lm-cta-btn lm-primary lm-full" href="#contact">Talk it through with a partner<svg width="36" height="12" viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5"></path></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<section aria-label="Track record" style="background: #1B181A; color: #FFFFF4; padding: 44px 24px">
+  <div class="lm-stats" style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 64px">
+    <p style="margin: 0; display: flex; align-items: baseline; gap: 14px"><span class="lm-stat-n" style="font-size: 56px; line-height: 1; font-weight: 400; letter-spacing: -0.04em; font-variant-numeric: tabular-nums">45+</span><span style="font-size: 18px; font-weight: 500; color: #D8D5C9">Happy Clients</span></p>
+    <span class="lm-hide-m" style="width: 1px; height: 48px; background: rgba(255,255,255,.35)" aria-hidden="true"></span>
+    <p style="margin: 0; display: flex; align-items: baseline; gap: 14px"><span class="lm-stat-n" style="font-size: 56px; line-height: 1; font-weight: 400; letter-spacing: -0.04em; font-variant-numeric: tabular-nums">150+</span><span style="font-size: 18px; font-weight: 500; color: #D8D5C9">Projects Delivered</span></p>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients" class="lm-sec" style="padding: 112px 0 128px">
+  <div style="max-width: 1248px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px; align-items: center">
+    <h2 class="lm-h2" style="margin: 0; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.08; font-weight: 450; letter-spacing: -0.03em; color: #1B181A">Our <span class="lm-sig">Clients</span></h2>
+    <div class="lm-logos" style="width: 100%; display: grid; border-top: 1px solid var(--lm-line); border-left: 1px solid var(--lm-line)">
+      <sc-for list="{{logos}}" as="l" hint-placeholder-count="10">
+        <div class="lm-logo-cell lm-flip" style="height: 120px; border-right: 1px solid var(--lm-line); border-bottom: 1px solid var(--lm-line); box-sizing: border-box">
+          <div class="lm-flip-f">
+            <sc-if value="{{l.img0}}" hint-placeholder-val="{{true}}"><img src="{{l.s0}}" alt="{{l.n0}}" width="160" height="44" loading="lazy"></sc-if>
+            <sc-if value="{{l.txt0}}" hint-placeholder-val="{{false}}"><span class="lm-wm">{{l.n0}}</span></sc-if>
+          </div>
+          <div class="lm-flip-f">
+            <sc-if value="{{l.img1}}" hint-placeholder-val="{{true}}"><img src="{{l.s1}}" alt="{{l.n1}}" width="160" height="44" loading="lazy"></sc-if>
+            <sc-if value="{{l.txt1}}" hint-placeholder-val="{{false}}"><span class="lm-wm">{{l.n1}}</span></sc-if>
+          </div>
+          <div class="lm-flip-f">
+            <sc-if value="{{l.img2}}" hint-placeholder-val="{{true}}"><img src="{{l.s2}}" alt="{{l.n2}}" width="160" height="44" loading="lazy"></sc-if>
+            <sc-if value="{{l.txt2}}" hint-placeholder-val="{{false}}"><span class="lm-wm">{{l.n2}}</span></sc-if>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div class="lm-cta-row lm-cta-c">
+      <p>Want leadership hires like theirs?</p>
+      <a class="lm-cta-btn lm-primary lm-full" href="#contact">Start your search<svg width="36" height="12" viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5"></path></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 02 HOW WE DO IT -->
+<section class="lm-sec" style="background: #1B181A; color: #FFFFF4; padding: 128px 0">
+  <div style="max-width: 1248px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 48px">
+      <div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 20px; max-width: 620px">
+        <h2 class="lm-h2" style="margin: 0; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.08; font-weight: 450; letter-spacing: -0.03em">Less Guesswork,<br>More <em class="lm-serif lm-serif-light">Groundwork</em></h2>
+        <p class="lm-lead" style="margin: 0; font-size: 18px; line-height: 29px; color: #D8D5C9; max-width: 540px; text-wrap: pretty">Designed around your business, rather than a standard playbook. We bring independent thinking backed by the experience and discipline to deliver.</p>
+      </div>
+      <svg class="lm-route" viewBox="0 0 420 260" style="flex: 0 1 400px; width: 100%; max-width: 400px; height: auto; overflow: visible" aria-hidden="true">
+        <defs>
+          <mask id="lm-route-m" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="260"><path class="lm-route-reveal" d="M20 220 C90 220 80 140 150 140 S220 210 260 170 S230 60 290 70 S360 120 380 60" fill="none" stroke="#FFFFF4" stroke-width="14" stroke-linecap="round" pathLength="1"></path></mask>
+          <mask id="lm-branch-m" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="260"><path class="lm-branch-reveal" d="M150 140 C120 100 190 80 200 120" fill="none" stroke="#FFFFF4" stroke-width="14" stroke-linecap="round" pathLength="1"></path></mask>
+        </defs>
+        <path d="M20 220 C90 220 80 140 150 140 S220 210 260 170 S230 60 290 70 S360 120 380 60" mask="url(#lm-route-m)" fill="none" stroke="#FFFFF4" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"></path>
+        <path d="M150 140 C120 100 190 80 200 120" mask="url(#lm-branch-m)" fill="none" stroke="#FC4E2B" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"></path>
+        <circle class="lm-route-start" cx="20" cy="220" r="9" fill="#FFFFF4"></circle>
+        <circle class="lm-route-stop" style="--at: 860ms" cx="150" cy="140" r="7" fill="#FC4E2B" stroke="#FFFFF4" stroke-width="2.5"></circle>
+        <circle class="lm-route-stop" style="--at: 1140ms" cx="260" cy="170" r="7" fill="#FC4E2B" stroke="#FFFFF4" stroke-width="2.5"></circle>
+        <circle class="lm-route-stop" style="--at: 1440ms" cx="290" cy="70" r="7" fill="#FC4E2B" stroke="#FFFFF4" stroke-width="2.5"></circle>
+        <path class="lm-route-pole" d="M380 60 V0" stroke="#FFFFF4" stroke-width="3" stroke-linecap="round" pathLength="1"></path>
+        <path class="lm-route-flag" d="M380 2 L414 14 L380 28 Z" fill="#FFFFF4"></path>
+        <g transform="translate(60 40)" fill="none" stroke="#FFFFF4" stroke-width="2.5"><circle class="lm-route-dial" cx="24" cy="24" r="22" pathLength="1"></circle><path class="lm-route-needle" d="M24 8 L30 24 L24 40 L18 24 Z" fill="#FFFFF4"></path></g>
+        <circle class="lm-route-dot" cx="0" cy="0" r="5" fill="#FFFFF4"></circle>
+      </svg>
+    </div>
+
+    <div style="border-top: 1px solid rgba(255,255,255,.35)">
+      <sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+        <div style="border-bottom: 1px solid rgba(255,255,255,.35)">
+          <button type="button" class="lm-step-btn" onClick="{{st.toggle}}" aria-expanded="{{st.expanded}}" style="width: 100%; min-height: 88px; display: flex; align-items: center; gap: 32px; padding: 20px 0; background: transparent; border: 0; color: #FFFFF4; text-align: left; font: inherit; cursor: pointer">
+            <span style="font-size: 14px; font-weight: 500; color: #FC4E2B; width: 28px; font-variant-numeric: tabular-nums">{{st.num}}</span>
+            <span style="flex: 1; font-size: clamp(20px, 2vw, 26px); line-height: 1.25; font-weight: 450; letter-spacing: -0.015em">{{st.title}}<sc-if value="{{st.todo}}" hint-placeholder-val="{{false}}"><span class="lm-todo" title="Placeholder: replace before launch" aria-hidden="true"></span></sc-if></span>
+            <span style="{{st.iconWrap}}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="{{st.chev}}"><path d="M12 5v14M5 12h14"></path></svg>
+            </span>
+          </button>
+          <sc-if value="{{st.open}}" hint-placeholder-val="{{false}}">
+            <p class="lm-step-body" style="margin: 0; padding: 0 76px 32px 60px; font-size: 17px; line-height: 28px; color: #D8D5C9; max-width: 680px">{{st.body}}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <div class="lm-cta-row lm-cta-d">
+      <p>See how this process would run for your role.</p>
+      <a class="lm-cta-btn lm-primary lm-full" href="#contact">Share your brief<svg width="36" height="12" viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5"></path></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK RECORD STATEMENT (where the testimonials were) -->
+<section id="capabilities" class="lm-sec" aria-labelledby="lm-cap-h" style="padding: 128px 0">
+  <div style="max-width: 1248px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+    <h2 id="lm-cap-h" class="lm-h2" style="margin: 0 auto; text-align: center; max-width: 980px; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.12; font-weight: 450; letter-spacing: -0.03em; text-wrap: balance">Four partners. <span class="lm-sig">100 years</span> of combined search experience. <span class="lm-sig">89 CXO placements</span> across <span class="lm-rot" aria-hidden="true"><span class="lm-rot-in"><span>Technology.</span><span>Financial Services.</span><span>Healthcare.</span><span>Pharma &amp; Life Sciences.</span><span>Manufacturing.</span><span>Consumer &amp; Retail.</span><span>Energy &amp; Infrastructure.</span><span>Private Equity.</span><span>Technology.</span></span></span><span class="lm-sr">technology, financial services, healthcare, pharma and life sciences, manufacturing, consumer and retail, energy and infrastructure, and private equity.</span></h2>
+    <div class="lm-cta-row lm-cta-c" style="margin-top: 56px">
+      <p>Hiring a leader in one of these sectors?</p>
+      <a class="lm-cta-btn lm-primary lm-full" href="#contact">Tell us about the role<svg width="36" height="12" viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5"></path></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 03 MEET THE MAVERICKS -->
+<section id="team" class="lm-sec" style="background: var(--lm-wash); padding: 128px 0">
+  <div style="max-width: 1248px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 64px">
+    <div style="display: flex; flex-direction: column; gap: 20px; max-width: 820px">
+      <h2 class="lm-h2" style="margin: 0; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.08; font-weight: 450; letter-spacing: -0.03em; text-wrap: balance">Different Perspectives, <em class="lm-serif lm-serif-d">Shared Conviction</em></h2>
+      <p class="lm-lead" style="margin: 0; font-size: 19px; line-height: 30px; color: #1B181A">The people behind the search.</p>
+    </div>
+    <div class="lm-team" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px">
+      <article style="border-radius: 8px; overflow: hidden; background: #1B181A; display: flex; flex-direction: column">
+        <div class="lm-team-media" style="aspect-ratio: 4 / 5; position: relative; overflow: hidden; background: var(--lm-ph)">
+          <img class="lm-team-photo" src="./assets/partner-lakshmi.png" alt="Lakshmi Prasanna" width="360" height="288" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block">
+          <img class="lm-team-illo" src="./assets/partner-lakshmi-illustration.svg" alt="" width="757" height="921" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #FFFFF4; display: block">
+        </div>
+        <div class="lm-team-info" style="padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+            <h3 class="lm-team-name" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.015em; color: #FFFFF4"><a class="lm-team-link" href="./team/lakshmi-prasanna/index.html" style="color: inherit; text-decoration: none">Lakshmi Prasanna</a></h3>
+            <a href="https://www.linkedin.com/in/mavericklakshmi" target="_blank" rel="noopener" aria-label="Lakshmi Prasanna on LinkedIn (opens in a new tab)" style="width: 44px; height: 44px; margin: -10px -12px -10px 0; display: flex; align-items: center; justify-content: center; color: #FFFFF4"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"></path></svg></a>
+          </div>
+          <p class="lm-team-role" style="margin: 0; font-size: 15px; line-height: 22px; color: #D8D5C9">Founding Partner</p>
+          <a class="lm-email" href="mailto:lakshmi@leadershipmavericks.com" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,244,.14); font-size: 13px; line-height: 20px; color: #D8D5C9; text-decoration: none; overflow-wrap: anywhere"><span class="lm-email-full">lakshmi@leadershipmavericks.com</span><span class="lm-email-short"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5L12 13l8.5-6.5"></path></svg>Email Lakshmi</span></a>
+        </div>
+      </article>
+      <article style="border-radius: 8px; overflow: hidden; background: #1B181A; display: flex; flex-direction: column">
+        <div class="lm-team-media" style="aspect-ratio: 4 / 5; position: relative; overflow: hidden; background: var(--lm-ph)">
+          <img class="lm-team-photo" src="./assets/partner-monika.png" alt="Monika Pathak" width="360" height="288" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block">
+          <img class="lm-team-illo" src="./assets/partner-monika-illustration.svg" alt="" width="827" height="764" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #FFFFF4; display: block">
+        </div>
+        <div class="lm-team-info" style="padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+            <h3 class="lm-team-name" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.015em; color: #FFFFF4"><a class="lm-team-link" href="./team/monika-pathak/index.html" style="color: inherit; text-decoration: none">Monika Pathak</a></h3>
+            <a href="https://www.linkedin.com/in/maverickmonika" target="_blank" rel="noopener" aria-label="Monika Pathak on LinkedIn (opens in a new tab)" style="width: 44px; height: 44px; margin: -10px -12px -10px 0; display: flex; align-items: center; justify-content: center; color: #FFFFF4"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"></path></svg></a>
+          </div>
+          <p class="lm-team-role" style="margin: 0; font-size: 15px; line-height: 22px; color: #D8D5C9">Founding Partner</p>
+          <a class="lm-email" href="mailto:monika@leadershipmavericks.com" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,244,.14); font-size: 13px; line-height: 20px; color: #D8D5C9; text-decoration: none; overflow-wrap: anywhere"><span class="lm-email-full">monika@leadershipmavericks.com</span><span class="lm-email-short"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5L12 13l8.5-6.5"></path></svg>Email Monika</span></a>
+        </div>
+      </article>
+      <article style="border-radius: 8px; overflow: hidden; background: #1B181A; display: flex; flex-direction: column">
+        <div class="lm-team-media" style="aspect-ratio: 4 / 5; position: relative; overflow: hidden; background: var(--lm-ph)">
+          <img class="lm-team-photo" src="./assets/partner-saba.png" alt="Saba Alam" width="360" height="288" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block">
+          <img class="lm-team-illo" src="./assets/partner-saba-illustration.svg" alt="" width="878" height="901" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #FFFFF4; display: block">
+        </div>
+        <div class="lm-team-info" style="padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+            <h3 class="lm-team-name" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.015em; color: #FFFFF4"><a class="lm-team-link" href="./team/saba-alam/index.html" style="color: inherit; text-decoration: none">Saba Alam</a></h3>
+            <a href="https://www.linkedin.com/in/noorussaba" target="_blank" rel="noopener" aria-label="Saba Alam on LinkedIn (opens in a new tab)" style="width: 44px; height: 44px; margin: -10px -12px -10px 0; display: flex; align-items: center; justify-content: center; color: #FFFFF4"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"></path></svg></a>
+          </div>
+          <p class="lm-team-role" style="margin: 0; font-size: 15px; line-height: 22px; color: #D8D5C9">Senior Partner</p>
+          <a class="lm-email" href="mailto:saba@leadershipmavericks.com" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,244,.14); font-size: 13px; line-height: 20px; color: #D8D5C9; text-decoration: none; overflow-wrap: anywhere"><span class="lm-email-full">saba@leadershipmavericks.com</span><span class="lm-email-short"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5L12 13l8.5-6.5"></path></svg>Email Saba</span></a>
+        </div>
+      </article>
+      <article style="border-radius: 8px; overflow: hidden; background: #1B181A; display: flex; flex-direction: column">
+        <div class="lm-team-media" style="aspect-ratio: 4 / 5; position: relative; overflow: hidden; background: var(--lm-ph)">
+          <img class="lm-team-photo" src="./assets/partner-panini.png" alt="Panini Balaji" width="360" height="288" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block">
+          <img class="lm-team-illo" src="./assets/partner-panini-illustration.svg" alt="" width="772" height="849" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #FFFFF4; display: block">
+        </div>
+        <div class="lm-team-info" style="padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+            <h3 class="lm-team-name" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.015em; color: #FFFFF4"><a class="lm-team-link" href="./team/panini-balaji/index.html" style="color: inherit; text-decoration: none">Panini Balaji</a></h3>
+            <a href="https://www.linkedin.com/in/paninibalaji" target="_blank" rel="noopener" aria-label="Panini Balaji on LinkedIn (opens in a new tab)" style="width: 44px; height: 44px; margin: -10px -12px -10px 0; display: flex; align-items: center; justify-content: center; color: #FFFFF4"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"></path></svg></a>
+          </div>
+          <p class="lm-team-role" style="margin: 0; font-size: 15px; line-height: 22px; color: #D8D5C9">Senior Partner</p>
+          <a class="lm-email" href="mailto:panini@leadershipmavericks.com" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,244,.14); font-size: 13px; line-height: 20px; color: #D8D5C9; text-decoration: none; overflow-wrap: anywhere"><span class="lm-email-full">panini@leadershipmavericks.com</span><span class="lm-email-short"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5L12 13l8.5-6.5"></path></svg>Email Panini</span></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="lm-cta-row">
+      <p>The partner you speak to is the partner who runs your search.</p>
+      <a class="lm-cta-btn lm-primary lm-full" href="#contact">Speak to a partner<svg width="36" height="12" viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5"></path></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 04 THE MAVERICK STORY -->
+<section id="story" class="lm-sec" style="padding: 136px 0 128px">
+  <div style="max-width: 1248px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 64px">
+    <div style="display: flex; flex-direction: column; gap: 20px; max-width: 820px">
+      <h2 class="lm-h2" style="margin: 0; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.08; font-weight: 450; letter-spacing: -0.03em; text-wrap: balance">Shared History. Independent Minds. <em class="lm-serif">One Core Idea</em></h2>
+      <p class="lm-lead" style="margin: 0; font-size: 19px; line-height: 30px; color: #1B181A; max-width: 640px; text-wrap: pretty">We worked side by side for years before Leadership Mavericks had a name. In 2017 we started a firm around one rule: the partner who takes your brief runs your search.</p>
+    </div>
+    <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 48px 32px">
+      <li style="display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; align-items: center; gap: 14px"><span style="width: 12px; height: 12px; border-radius: 999px; background: #FC4E2B"></span><span style="flex: 1; height: 1px; background: #FC4E2B"></span></div>
+        <div style="aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: #FFFFF4; display: flex; align-items: center; justify-content: center">
+          <img src="./assets/story-01.svg" alt="Illustration of three colleagues sharing a high-five" width="941" height="684" loading="lazy" style="width: 96%; height: 96%; object-fit: contain; display: block">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 14px; font-weight: 500; color: #6B6B70">Chapter one</span>
+          <h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 450; letter-spacing: -0.02em; color: #1B181A">It started long before the name</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 25px; color: #3A3A3F">Our story began years before Leadership Mavericks came into being. Having worked together on leadership searches, we developed a mutual respect for each other's approach to work. Though our careers took us in different directions, a shared professional philosophy brought us back together to build something of our own.</p>
+        </div>
+      </li>
+      <li style="display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; align-items: center; gap: 14px"><span style="width: 12px; height: 12px; border-radius: 999px; background: #FC4E2B"></span><span style="flex: 1; height: 1px; background: #FC4E2B"></span></div>
+        <div style="aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: #FFFFF4; display: flex; align-items: center; justify-content: center">
+          <img src="./assets/story-02.svg" alt="Illustration of four people as interlocking puzzle pieces" width="950" height="938" loading="lazy" style="width: 96%; height: 96%; object-fit: contain; display: block">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 14px; font-weight: 500; color: #6B6B70">Chapter two</span>
+          <h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 450; letter-spacing: -0.02em; color: #1B181A">Different journeys, shared convictions</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 25px; color: #3A3A3F">Over the years, professional acquaintances became friendships, and friendships evolved into partnerships. What began as a firm founded by two became a collective of four, each bringing a distinct perspective, diverse experiences and a shared belief in doing things the right way.</p>
+        </div>
+      </li>
+      <li style="display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; align-items: center; gap: 14px"><span style="width: 12px; height: 12px; border-radius: 999px; background: #FC4E2B"></span><span style="flex: 1; height: 1px; background: #FC4E2B; opacity: .3"></span></div>
+        <div style="aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: #FFFFF4; display: flex; align-items: center; justify-content: center">
+          <img src="./assets/story-03.svg" alt="Illustration of a person climbing a ladder as two colleagues cheer them on" width="999" height="974" loading="lazy" style="width: 96%; height: 96%; object-fit: contain; display: block">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 14px; font-weight: 500; color: #6B6B70">Chapter three</span>
+          <h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 450; letter-spacing: -0.02em; color: #1B181A">What brings us together, keeps us together</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 25px; color: #3A3A3F">A strong moral compass, an uncompromising commitment to ethical business practices, and a genuine desire to delight our clients.</p>
+          <p style="margin: 0; font-size: 16px; line-height: 25px; color: #3A3A3F">These are the convictions that brought us together and continue to guide every decision we make. Leadership Mavericks is as much a reflection of who we are as individuals as it is of how we believe executive search should be practiced.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="lm-cta-row">
+      <p>Ready to be our next chapter?</p>
+      <a class="lm-cta-btn lm-primary lm-full" href="#contact">Start the conversation<svg width="36" height="12" viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5"></path></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="lm-sec" style="padding: 144px 24px 128px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 28px">
+  <h2 class="lm-cta-h" style="margin: 0; font-size: clamp(40px, 5vw, 72px); line-height: 1.04; font-weight: 450; letter-spacing: -0.035em; color: #1B181A; max-width: 900px; text-wrap: balance">Ready To Look Beyond <em class="lm-serif">The Obvious?</em></h2>
+  <p class="lm-lead" style="margin: 0; font-size: 19px; line-height: 30px; color: #3A3A3F; max-width: 560px; text-wrap: balance">Your next great leader is out there, ready to find them?</p>
+  <sc-if value="{{formOpen}}" hint-placeholder-val="{{true}}">
+    <form class="lm-form" onSubmit="{{submitContact}}" aria-label="Contact us" style="margin-top: 20px; width: 100%; max-width: 760px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; text-align: left">
+      <label class="lm-field" data-error="Please enter your name">Name *<input name="name" type="text" autocomplete="name" required="required"></label>
+      <label class="lm-field" data-error="Please enter a valid work email">Work email *<input name="email" type="email" autocomplete="email" required="required"></label>
+      <label class="lm-field">Company<input name="company" type="text" autocomplete="organization"></label>
+      <label class="lm-field">Role you’re hiring for<input name="role" type="text"></label>
+      <label class="lm-field lm-field-full" data-error="Tell us a little about the role">How can we help? *<textarea name="message" rows="4" required="required"></textarea></label>
+      <div class="lm-field-full" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 8px">
+        <span style="font-size: 13px; line-height: 20px; color: #A9A497">* Required</span>
+        <button type="submit" class="lm-primary lm-full" style="display: inline-flex; align-items: center; gap: 36px; min-height: 56px; padding: 0 24px 0 30px; border: 0; border-radius: 999px; background: #FFFFF4; color: #FC4E2B; box-shadow: inset 0 0 0 1px #FC4E2B; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color 200ms ease, transform 160ms cubic-bezier(.23,1,.32,1)">Get The Maverick Experience
+          <svg width="36" height="12" viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5"></path></svg>
+        </button>
+      </div>
+    </form>
+  </sc-if>
+  <sc-if value="{{formSent}}" hint-placeholder-val="{{false}}">
+    <div role="status" class="lm-form-done" style="margin-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+      <p style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 450; letter-spacing: -0.02em; color: #FFFFF4">Thank you. We’ll be in touch shortly.</p>
+      <button type="button" onClick="{{resetContact}}" style="border: 0; background: transparent; padding: 12px 0; font: inherit; font-size: 15px; font-weight: 500; color: #D8D5C9; text-decoration: underline; text-underline-offset: 6px; cursor: pointer">Send another message</button>
+    </div>
+  </sc-if>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer style="background: #1B181A; color: #FFFFF4; padding: 88px 0 36px">
+  <div style="max-width: 1248px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 56px">
+      <div style="flex: 1 1 380px; max-width: 480px; display: flex; flex-direction: column; gap: 32px">
+        <img src="./assets/logo.png" alt="Leadership Mavericks" style="height: 52px; width: auto; align-self: flex-start">
+        <p style="margin: 0; font-size: 15px; line-height: 24px; color: #D8D5C9">Open to your next leadership role? <a class="lm-foot" href="#contact" style="color: #FFFFF4; font-weight: 500; text-decoration: underline; text-underline-offset: 5px">Share your profile with us</a></p>
+      </div>
+      <div style="flex: 1 1 360px; max-width: 520px; display: flex; flex-direction: column; gap: 32px">
+        <nav class="lm-foot-nav" aria-label="Footer" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 24px; align-content: start">
+          <a class="lm-foot" href="#services" style="color: #D8D5C9; text-decoration: none; font-size: 15px; padding: 10px 0">Services</a>
+          <a class="lm-foot" href="#team" style="color: #D8D5C9; text-decoration: none; font-size: 15px; padding: 10px 0">About Us</a>
+          <a class="lm-foot" href="#contact" style="color: #D8D5C9; text-decoration: none; font-size: 15px; padding: 10px 0">Contact Us</a>
+          <a class="lm-foot" href="https://in.linkedin.com/company/leadership-mavericks" target="_blank" rel="noopener" style="color: #D8D5C9; text-decoration: none; font-size: 15px; padding: 10px 0; display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"></path></svg>LinkedIn<span class="lm-sr"> (opens in a new tab)</span></a>
+        </nav>
+        <address style="font-style: normal; font-size: 15px; line-height: 24px; color: #D8D5C9">Flat No. 99, Educational CGHS, Medha Apartments, <br>Mayur Vihar-Phase 1 Extension, New Delhi - 110091</address>
+      </div>
+    </div>
+    <div style="border-top: 1px solid rgba(255,255,255,.3); padding-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #A9A497">
+      <span>© 2026 Leadership Mavericks</span>
+      <span>Executive search. Independent thinking.</span>
+    </div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { svc: 0, open: 0, menu: false, sent: false, illo: 'new' };
+  }
+  renderVals() {
+    const svcData = [
+      { name: 'Executive Search', icon: './assets/icon-executive-search.svg', href: './services.html#executive-search', cta: 'Explore executive search', best: 'Best when you know the role and what it needs to deliver.', desc: 'We work closely with you to understand not just the role, but the business, its ambitions and the kind of leadership it needs. Our partner-led approach brings experienced judgement to every search. We stay involved from the first conversation to the final choice.', imgOld: './assets/service-executive-search.svg', altOld: 'Illustration of a skateboarder carrying a large box at speed', img: './assets/service-executive-search-v2.svg', alt: 'Illustration of a gloved hand holding a magnifying glass over a line of people, singling out one leader' },
+      { name: 'Market Mapping', icon: './assets/icon-market-mapping.svg', href: './services.html#market-mapping', cta: 'Explore market mapping', best: 'Best when you’re planning a hire, building a new function or entering a new market.', desc: 'We help you understand the talent landscape before you make your decision. Who is out there, where the talent sits, what the market looks like and what it will take to attract the right people.', imgOld: './assets/service-market-mapping.svg', altOld: 'Illustration of a box striding forward on long blue legs', img: './assets/service-market-mapping-v2.svg', alt: 'Illustration of a folded map with clusters of people, a dotted route to a pin and a compass' },
+      { name: 'Bespoke Consulting', icon: './assets/icon-bespoke-consulting.svg', href: './services.html#bespoke-consulting', cta: 'Explore bespoke consulting', best: 'Best when bringing clarity to decisions that shape your business', desc: 'We work with you to shape roles, rethink structures and build succession plans, identify future leadership needs, that make sense for where your business is headed.', imgOld: './assets/service-bespoke-consulting.svg', altOld: 'Illustration of a person juggling rings and shapes', img: './assets/service-bespoke-consulting-v2.svg', alt: 'Illustration of a hand lowering an orange box into the empty slot of an organisation chart, beside a tape measure' },
+      { name: 'Diversity & Niche Searches', icon: './assets/icon-diversity-niche.svg', href: './services.html#diversity-niche', cta: 'Explore diversity and niche searches', best: 'Best when finding the right person means looking differently', desc: 'We reach into different talent pools to bring diverse perspectives and hard-to-find expertise into the conversation from the very start.\nWhether it\'s a rare skill set, an unconventional career path or a different leadership perspective, we know how to look beyond the obvious.', imgOld: './assets/service-diversity.svg', altOld: 'Illustration of a woman on a stepladder looking through binoculars', img: './assets/service-diversity-v2.svg', alt: 'Illustration of a row of identical chess pawns and one orange crowned piece stepping out of line' }
+    ];
+    const svcI = this.state.svc;
+    // Review toggle above the service image: compare the original and new illustrations. Remove before launch.
+    const illoOld = this.state.illo === 'old';
+    const services = svcData.map((s, i) => ({
+      ...s,
+      img: illoOld ? s.imgOld : s.img,
+      alt: illoOld ? s.altOld : s.alt,
+      illoV: illoOld ? 'old' : 'new',
+      illoLabel: illoOld ? 'Showing original illustration. Switch to new' : 'Showing new illustration. Switch to original',
+      illoToggle: () => this.setState({ illo: illoOld ? 'new' : 'old' }),
+      icon: s.icon || './assets/icon-arrow.svg',
+      pid: 'lm-svc-' + i,
+      rowStyle: 'grid-row:' + (i + 1),
+      state: i === svcI ? 'on' : 'off',
+      expanded: i === svcI ? 'true' : 'false',
+      pick: () => {
+        const accordion = window.matchMedia('(max-width: 900px)').matches;
+        if (this.state.svc !== i) this.setState({ svc: i });
+        else if (accordion) this.setState({ svc: -1 });
+      }
+    }));
+    const stepData = [
+      { title: 'First, The Right Questions.', body: 'We start by understanding your business, its ambitions and the leadership challenge. This helps us define the mandate beyond the job description and establish what success needs to look like.' },
+      { title: 'Know the Terrain. Explore the Detours.', body: 'We look beyond familiar talent pools, exploring relevant sectors and adjacent industries to understand where the right leadership talent sits and where unexpected possibilities may lie.' },
+      { title: 'Big Ambitions, Clear Timelines.', body: 'We bring structure, pace and purpose to every search. From initial conversations to final selection, we keep the process moving, decisions clear and all stakeholders aligned.' },
+      { title: 'Your Organisation, Our Responsibility.', todo: true,body: 'Every leadership decision has its own context. We bring an understanding of your business, culture and aspirations to the way we engage, evaluate and recommend talent.' }
+    ];
+    const steps = stepData.map((s, i) => {
+      const open = this.state.open === i;
+      return {
+        ...s,
+        num: '0' + (i + 1),
+        open: open,
+        expanded: open ? 'true' : 'false',
+        iconWrap: 'flex:none;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;transition:background-color 200ms ease,border-color 200ms ease,color 200ms ease;border:1px solid ' + (open ? '#FC4E2B' : 'rgba(255,255,255,.45)') + ';background:' + (open ? '#FC4E2B' : 'transparent') + ';color:' + (open ? '#1B181A' : '#FFFFF4'),
+        chev: 'transition:transform 200ms cubic-bezier(.23,1,.32,1);transform:rotate(' + (open ? '45deg' : '0deg') + ')',
+        toggle: () => this.setState({ open: open ? -1 : i })
+      };
+    });
+    // Client logos: 640x176 PNGs (4x the 160x44 slot) at ./assets/logo-<file>.png.
+    // 30 clients in 10 cells: cell i shows clients i, i+10 and i+20 in turn.
+    // A client with no file yet (null) shows its name as a text wordmark; add the PNG and its file name here to swap it in.
+    const clients = [
+      ['nykaa', 'Nykaa'], ['healthify', 'Healthify'], ['82e', '82°E'], ['cubic', 'Cubic'], [null, 'Allegis'],
+      ['cohnreznick', 'Cohn Reznick'], ['dreamworks', 'DreamWorks'], ['dentsu', 'Dentsu'], ['jll', 'JLL'], ['teal', 'TEAL'],
+      [null, 'EPAM'], [null, 'Battery Smart'], [null, 'Atqor'], [null, 'Astrika'], [null, 'Enable India'],
+      [null, 'Arkance'], [null, 'Maverick Systems'], [null, 'AIonOS'], [null, 'Lentra'], [null, 'Vindhya'],
+      [null, 'DE Shaw'], [null, 'Parentune'], ['oski-technology', 'Oski Technologies (Now Nvidia)'], [null, 'Infinity Technologies'], [null, 'Coldman'],
+      [null, 'PlayShifu'], [null, 'Colt'], [null, 'Alten'], [null, 'Manpower'], [null, 'Principal Global Services (PGS)']
+    ];
+    const logos = clients.slice(0, 10).map((_, i) => {
+      const cell = {};
+      [0, 1, 2].forEach((k) => {
+        const [f, name] = clients[i + k * 10];
+        cell['n' + k] = name;
+        cell['s' + k] = f ? './assets/logo-' + f + '.png' : '';
+        cell['img' + k] = !!f;
+        cell['txt' + k] = !f;
+      });
+      return cell;
+    });
+    return {
+      services, steps, logos,
+      menuOpen: this.state.menu,
+      menuClosed: !this.state.menu,
+      menuExpanded: this.state.menu ? 'true' : 'false',
+      menuLabel: this.state.menu ? 'Close menu' : 'Open menu',
+      toggleMenu: () => this.setState({ menu: !this.state.menu }),
+      closeMenu: () => this.setState({ menu: false }),
+      formOpen: !this.state.sent,
+      formSent: !!this.state.sent,
+      submitContact: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      resetContact: () => this.setState({ sent: false })
+    };
+  }
+}
+</script>
+<script>
+(function () {
+  var doc = document.documentElement;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window)) return;
+  doc.classList.add('lm-js');
+  var SIMPLE = { up: 1, fade: 1, right: 1, pop: 1, wipe: 1 };
+  function $(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+  function q(s, c) { return (c || document).querySelector(s); }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      (e.target.__lmTargets || []).forEach(show);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+  function count(el) {
+    if (el.__lmCounted) return;
+    el.__lmCounted = true;
+    var node = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild : null;
+    var text = node ? node.nodeValue : '';
+    var m = text.match(/^(\D*)(\d+)(.*)$/);
+    if (!node || !m || reduce) return;
+    var end = +m[2], dur = 1400, t0 = null;
+    el.style.fontVariantNumeric = 'tabular-nums';
+    node.nodeValue = m[1] + '0' + m[3];
+    setTimeout(function () {
+      requestAnimationFrame(function step(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4);
+        node.nodeValue = p < 1 ? m[1] + Math.round(end * e) + m[3] : text;
+        if (p < 1) requestAnimationFrame(step);
+      });
+    }, 250);
+  }
+
+  function show(el) {
+    el.setAttribute('data-in', '');
+    if (el.hasAttribute('data-count')) count(el);
+    $('[data-count]', el).forEach(count);
+    var type = el.getAttribute('data-reveal');
+    if (SIMPLE[type]) {
+      var d = parseFloat(el.style.getPropertyValue('--d')) || 0;
+      setTimeout(function () {
+        el.removeAttribute('data-reveal');
+        el.removeAttribute('data-in');
+        el.style.removeProperty('--d');
+      }, 1300 + d * 70);
+    }
+  }
+
+  function mark(list, type, offset) {
+    if (!list) return;
+    if (list.nodeType) list = [list];
+    list = Array.prototype.slice.call(list).filter(Boolean);
+    list.forEach(function (el, i) {
+      if (el.hasAttribute('data-reveal')) return;
+      el.style.setProperty('--d', Math.min(i, 10) + (offset || 0));
+      el.setAttribute('data-reveal', type);
+      if (type === 'draw') $('path', el).forEach(function (p) { p.setAttribute('pathLength', '1'); });
+      // fully clipped elements never intersect, so watch their parent instead
+      var watch = (type === 'wipe' || type === 'clipx') && el.parentElement ? el.parentElement : el;
+      (watch.__lmTargets = watch.__lmTargets || []).push(el);
+      io.observe(watch);
+    });
+  }
+  function head(sec) {
+    var h = sec && q('h2', sec);
+    if (h) mark(h.parentElement.children, 'up');
+  }
+
+  var done = false;
+  function run() {
+    if (done || !q('#dc-root footer')) return;
+    done = true;
+    try { (function (q, $, mark, head) {
+  var svc = q('#services');
+  if (svc) {
+    head(svc);
+    mark($('.lm-svc-btn', svc), 'up', 2);
+    mark($('.lm-svc-d', svc), 'fade', 4);
+  }
+
+  var step = q('.lm-step-btn');
+  var proc = step && step.closest('section');
+  if (proc) {
+    head(proc);
+    mark(q('.lm-route', proc), 'route');
+    mark($('.lm-step-btn', proc).map(function (b) { return b.parentElement; }), 'up', 3);
+  }
+
+  var story = q('#story');
+  if (story) {
+    head(story);
+    var lis = $('li', story);
+    mark(lis.map(function (li) { return li.children[0]; }), 'timeline');
+    mark(lis.map(function (li) { return li.children[1]; }), 'up', 1);
+    mark(lis.map(function (li) { return li.children[2]; }), 'up', 2);
+  }
+
+  var team = q('.lm-team');
+  if (team) { head(team.closest('section')); mark($('.lm-team > article'), 'up', 2); }
+
+  var cta = q('#contact');
+  if (cta) mark(cta.children, 'up');
+
+  var stats = q('section[aria-label="Track record"]');
+  if (stats) {
+    $('.lm-stat-n', stats).forEach(function (s) { s.setAttribute('data-count', ''); });
+    mark($('p', stats), 'up');
+    mark(q('.lm-hide-m', stats), 'grow', 1);
+  }
+
+  var cl = q('#clients');
+  if (cl) { mark(q('h2', cl), 'up'); mark($('.lm-logo-cell', cl), 'up', 1); }
+
+  var cap = q('#capabilities');
+  if (cap) mark(q('h2', cap), 'up');
+
+
+  mark($('footer > div > div:first-child > *'), 'up');
+})(q, $, mark, head); } catch (err) { if (window.console) console.warn('motion setup', err); }
+    try { stickyBar(); } catch (err) { if (window.console) console.warn('sticky bar', err); }
+    try { servicesHover(); } catch (err) { if (window.console) console.warn('services hover', err); }
+    try { clientFlip(); } catch (err) { if (window.console) console.warn('client flip', err); }
+    try { teamAutoSwap(); } catch (err) { if (window.console) console.warn('team auto swap', err); }
+    try { sectors(); } catch (err) { if (window.console) console.warn('sector rotator', err); }
+  }
+
+  /* Sector rotator: every 2.2s the next sector scrolls up into place. The box is as wide as the longest sector, so nothing reflows.
+     The last item repeats the first, so the loop snaps back invisibly. Only runs while on screen. */
+  function sectors() {
+    var box = q('.lm-rot');
+    if (!box || box.__lmRot) return;
+    box.__lmRot = true;
+    var col = box.firstElementChild, items = Array.prototype.slice.call(col.children), last = items.length - 1;
+    var i = 0, timer = 0, visible = false;
+    function place() { col.style.transform = 'translateY(' + (-i * items[0].getBoundingClientRect().height) + 'px)'; }
+    function tick() {
+      if (document.hidden || !visible) return;
+      i += 1; place();
+      if (i === last) {
+        setTimeout(function () {
+          col.style.transition = 'none';
+          i = 0; place(); void col.offsetHeight;
+          col.style.transition = '';
+        }, 700);
+      }
+    }
+    // row height changes on resize: re-place without animating
+    function snap() { col.style.transition = 'none'; place(); void col.offsetHeight; col.style.transition = ''; }
+    window.addEventListener('resize', snap);
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible && !timer) timer = setInterval(tick, 2200);
+      if (!visible && timer) { clearInterval(timer); timer = 0; }
+    }).observe(box);
+  }
+
+  /* Sticky bar: shown once the hero has scrolled away. Hidden from tab order and screen readers until then. */
+  function stickyBar() {
+    var bar = q('.lm-bar'), hero = q('#dc-root header') || q('header');
+    if (!bar || !hero) return;
+    function set(show) {
+      if (show) { bar.setAttribute('data-show', ''); bar.removeAttribute('inert'); bar.removeAttribute('aria-hidden'); }
+      else { bar.removeAttribute('data-show'); bar.setAttribute('inert', ''); bar.setAttribute('aria-hidden', 'true'); }
+    }
+    set(false);
+    // Past the hero: hide while scrolling down, show again on scroll up (after a small threshold to ignore jitter).
+    var pastHero = false, shown = false, lastY = window.scrollY, travel = 0, ticking = false;
+    function apply(v) { if (v !== shown) { shown = v; set(v); } }
+    new IntersectionObserver(function (es) {
+      var e = es[0];
+      pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+      if (!pastHero) apply(false);
+    }).observe(hero);
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var y = window.scrollY, dy = y - lastY;
+        lastY = y;
+        if (!pastHero) return;
+        if ((dy > 0) !== (travel > 0)) travel = 0;   // direction changed: start counting again
+        travel += dy;
+        if (travel > 8) apply(false);
+        else if (travel < -8) apply(true);
+      });
+    }, { passive: true });
+    // keep it visible while someone is tabbing through it
+    bar.addEventListener('focusin', function () { apply(true); });
+  }
+
+  /* Team cards on touch screens: hover never fires, so while the grid is on screen the cards
+     take turns showing their illustration, one person at a time, going clockwise round the grid
+     (row 1 left to right, row 2 right to left). Off for reduced motion. */
+  function teamAutoSwap() {
+    if (!window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var grid = q('#team .lm-team');
+    if (!grid || grid.__lmSwap) return;
+    grid.__lmSwap = true;
+    var cards = $('article', grid), step = -1, timer = 0, visible = false;
+
+    function clockwise() {
+      var rows = [];
+      cards.forEach(function (c) {
+        var top = Math.round(c.offsetTop), row = rows.filter(function (r) { return Math.abs(r.top - top) < 8; })[0];
+        if (!row) rows.push(row = { top: top, items: [] });
+        row.items.push(c);
+      });
+      rows.sort(function (a, b) { return a.top - b.top; });
+      return rows.reduce(function (out, r, i) {
+        r.items.sort(function (a, b) { return a.offsetLeft - b.offsetLeft; });
+        return out.concat(i % 2 ? r.items.reverse() : r.items);
+      }, []);
+    }
+    function tick() {
+      var order = clockwise();
+      cards.forEach(function (c) { c.classList.remove('lm-swap'); });
+      step = (step + 1) % order.length;
+      order[step].classList.add('lm-swap');
+      timer = setTimeout(tick, 1800);
+    }
+    function stop() { clearTimeout(timer); timer = 0; cards.forEach(function (c) { c.classList.remove('lm-swap'); }); }
+    function start() { if (!timer && visible && !document.hidden) timer = setTimeout(tick, 600); }
+
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible) start(); else { stop(); step = -1; }
+    }, { threshold: 0.4 }).observe(grid);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+  }
+
+  /* Client grid: 10 cells, 3 clients each. While the grid is on screen, every 4.5s the cells flip
+     to their next client one after another in reading order, so a new set of 10 rolls in. */
+  function clientFlip() {
+    var grid = q('#clients .lm-logos');
+    if (!grid || grid.__lmFlip) return;
+    var cells = $('.lm-flip', grid);
+    if (!cells.length) return;
+    grid.__lmFlip = true;
+    var face = 0, timer = 0, visible = false;
+    cells.forEach(function (c) { c.setAttribute('data-i', '0'); });
+    function tick() {
+      var prev = face;
+      face = (face + 1) % 3;
+      cells.forEach(function (c, n) {
+        setTimeout(function () { c.setAttribute('data-p', prev); c.setAttribute('data-i', face); }, n * 90);
+      });
+      timer = setTimeout(tick, 4500);
+    }
+    function stop() { clearTimeout(timer); timer = 0; }
+    function start() { if (!timer && visible && !document.hidden) timer = setTimeout(tick, 2500); }
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible) start(); else stop();
+    }, { threshold: 0.3 }).observe(grid);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+  }
+
+  /* Services index: on desktop, resting the pointer on a name for 90ms opens it (clicks and keys work everywhere). */
+  function servicesHover() {
+    var wide = window.matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)');
+    $('#services .lm-svc-btn').forEach(function (b) {
+      if (b.__lmHover) return;
+      b.__lmHover = true;
+      var t = 0;
+      b.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse' || !wide.matches) return;
+        t = setTimeout(function () { if (b.getAttribute('aria-expanded') !== 'true') b.click(); }, 90);
+      });
+      b.addEventListener('pointerleave', function () { clearTimeout(t); });
+    });
+  }
+
+  run();
+  if (!done) {
+    var mo = new MutationObserver(function () { run(); if (done) mo.disconnect(); });
+    mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 10000);
+  }
+})();
+</script>
+</body>
+</html>
