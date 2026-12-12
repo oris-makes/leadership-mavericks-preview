@@ -125,6 +125,7 @@ def page(p):
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="../../../gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{p['name']} — Leadership Mavericks</title>
 <meta name="description" content="{esc(desc)}">
