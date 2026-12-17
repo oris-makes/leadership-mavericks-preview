@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../../gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner presentation: Roark deck vs v2</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#F7F6F3;--ink:#1C1C1E;--muted:#5E5953;--line:#E6E1D8;--card:#FFFFFF;--accent:#FC4E2B;--accent-ink:#C93617;--wash:#FFF1EA;--bar:56px}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+  .top{flex:none;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px;border-bottom:1px solid var(--line);background:var(--card)}
+  .top h1{margin:0;font-size:16px;font-weight:600}
+  .top a{color:var(--muted);font-size:13px;text-decoration:none}
+  .top a:hover{color:var(--ink)}
+  .split{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr}
+  .pane{min-height:0;display:flex;flex-direction:column}
+  .pane + .pane{border-left:1px solid var(--line)}
+  .pane-head{flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--bg)}
+  .pane-head h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  .pane-head .old{color:var(--muted)}
+  .pane-head .new{color:var(--accent-ink)}
+  .pane-head p{margin:0;font-size:13px;color:var(--muted)}
+  .scroll{flex:1;min-height:0;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:24px}
+  iframe{flex:1;min-height:0;width:100%;border:0;background:#E7E6E1}
+  figure{margin:0;max-width:1280px;width:100%;align-self:center}
+  figure img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 32px -12px rgba(0,0,0,.25);background:#fff}
+  figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+  figcaption .n{font-weight:600}
+  figcaption .what{color:var(--muted);flex-basis:100%;font-size:14px}
+  .go{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;text-decoration:none;font-size:13px;font-weight:500;transition:border-color .15s,background .15s}
+  .go::after{content:"→";color:var(--accent-ink)}
+  .go:hover{border-color:var(--accent);background:var(--wash)}
+  .go.on{border-color:var(--accent);background:var(--wash)}
+  .newonly{max-width:1280px;width:100%;align-self:center;padding:16px 20px;border:1px dashed var(--line);border-radius:10px;background:var(--card)}
+  .newonly h3{margin:0 0 4px;font-size:14px;font-weight:600}
+  .newonly p{margin:0 0 10px;color:var(--muted);font-size:14px}
+  .newonly div{display:flex;flex-wrap:wrap;gap:8px}
+  .caveat{margin:0;max-width:1280px;width:100%;align-self:center;font-size:13px;color:var(--muted)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  @media (max-width:900px){
+    .split{display:block;overflow:auto}
+    .pane + .pane{border-left:0;border-top:1px solid var(--line)}
+    iframe{height:80vh;flex:none}
+  }
+  @media (prefers-reduced-motion:reduce){.go{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Partner presentation · Roark deck vs v2</h1>
+  <a href="../index.html">← Pitch decks</a>
+</header>
+
+<div class="split">
+  <section class="pane" aria-label="Old: Roark Capital deck">
+    <div class="pane-head">
+      <h2 class="old">Old · Roark Capital deck</h2>
+      <p>10 slides · March 2026</p>
+    </div>
+    <div class="scroll" id="old">
+      <p class="caveat">Rendered with LibreOffice, so small details can differ from PowerPoint or Google Slides. On slide 5, the overlapping labels come from the renderer and aren't in the real deck. The links under each slide show where its content is now in v2.</p>
+    </div>
+  </section>
+
+  <section class="pane" aria-label="New: partner presentation v2">
+    <div class="pane-head">
+      <h2 class="new">New · Partner presentation v2</h2>
+      <p><a href="index.html" target="_blank" rel="noopener">Open on its own ↗</a></p>
+    </div>
+    <iframe name="v2" src="index.html" title="Partner presentation v2"></iframe>
+  </section>
+</div>
+
+<script>
+const V2 = "index.html";
+const NEW = {1:"Cover",2:"Contents",3:"01 Who we are",4:"Partner profiles",5:"About us",6:"02 How we work",7:"How we’d work with you",8:"Deal cycle",9:"03 Your world",10:"Our read",11:"Leadership risk",12:"04 Proof",13:"Case study 1",14:"Case study 2",15:"Clients",16:"05 The way forward",17:"Your lead partner",18:"How we could start",19:"Next step"};
+const OLD = [
+  ["Title / Cover", [1], "Roark’s logo and Leadership Mavericks side by side, linked by the puzzle: our piece fills the gap."],
+  ["About Us", [5], "Same wording, now after the partner profiles. Icons and an illustration added; the numbers moved to the “Who we are” divider."],
+  ["Partner Profiles", [4, 17], "All four profiles up front. Later, one lead partner and why them."],
+  ["Executive Search Process", [7], "Now a straight timeline, with a time for each stage."],
+  ["Talent Intelligence & Consulting", [8, 18], "Pre-deal intelligence is on the deal-cycle slide. The services become the talent-map offer."],
+  ["Our Understanding of PE Context", [11, 10], "The slide is kept. Its Roark speaker notes became the new “Our read” slide just before it."],
+  ["Case Study 1: Alpine Investors", [13], "Same content, plus an Outcome column."],
+  ["Case Study 2: CohnReznick", [14], "Same content, plus an Outcome column."],
+  ["Representative List", [15], "Same place, using the brochure’s logo grid."],
+  ["Contacts", [19], "One lead partner’s contact details and one dated ask."],
+];
+const box = document.getElementById("old");
+const link = n => `<a class="go" href="${V2}#slide-${n}" target="v2" data-n="${n}">v2 ${n} · ${NEW[n]}</a>`;
+OLD.forEach(([title, to, what], i) => {
+  const n = i + 1, f = document.createElement("figure");
+  f.innerHTML = `<img src="roark-original/slides/slide-${String(n).padStart(2, "0")}.jpg" alt="Roark deck slide ${n}: ${title}" width="1600" height="900" loading="lazy">
+    <figcaption><span class="n">${n}. ${title}</span>${to.map(link).join("")}<span class="what">${what}</span></figcaption>`;
+  box.appendChild(f);
+});
+const extra = document.createElement("div");
+extra.className = "newonly";
+extra.innerHTML = `<h3>New in v2: contents, section dividers and slides with no match in the old deck</h3>
+  <p>These make the deck about the client rather than about us.</p><div>${[2, 3, 6, 9, 12, 16, 8, 10, 17, 18].map(link).join("")}</div>`;
+box.appendChild(extra);
+box.addEventListener("click", e => {
+  const a = e.target.closest(".go"); if (!a) return;
+  box.querySelectorAll(".go.on").forEach(x => x.classList.remove("on"));
+  box.querySelectorAll(`.go[data-n="${a.dataset.n}"]`).forEach(x => x.classList.add("on"));
+});
+</script>
+</body>
+</html>
