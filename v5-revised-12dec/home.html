@@ -127,14 +127,14 @@ html.lm-js [data-reveal=timeline]:not([data-in])>span:last-child{transform:scale
     html.lm-js .lm-route[data-in] .lm-route-dot{animation:lmTravel 1800ms cubic-bezier(.37,0,.63,1) 250ms both}
   }
 }
-/* team: photo by default, the illustrated avatar crossfades in on hover or keyboard focus */
-.lm-team-illo{opacity:0;transform:scale(.96)}
+/* team: illustration by default, the headshot crossfades in on hover or keyboard focus */
+.lm-team-photo{opacity:0;transform:scale(1.04)}
 .lm-team-photo,.lm-team-illo{transition:opacity 300ms var(--ease-out),transform 400ms var(--ease-out)!important}
-.lm-team>article:focus-within .lm-team-photo,.lm-team>article.lm-swap .lm-team-photo{opacity:0}
-.lm-team>article:focus-within .lm-team-illo,.lm-team>article.lm-swap .lm-team-illo{opacity:1;transform:none}
+.lm-team>article:focus-within .lm-team-illo,.lm-team>article.lm-swap .lm-team-illo{opacity:0;transform:scale(.96)}
+.lm-team>article:focus-within .lm-team-photo,.lm-team>article.lm-swap .lm-team-photo{opacity:1;transform:none}
 @media (hover:hover) and (pointer:fine){
-  .lm-team>article:hover .lm-team-photo{opacity:0;transform:scale(1.04)}
-  .lm-team>article:hover .lm-team-illo{opacity:1;transform:none}
+  .lm-team>article:hover .lm-team-illo{opacity:0;transform:scale(.96)}
+  .lm-team>article:hover .lm-team-photo{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion: reduce){.lm-team-photo,.lm-team-illo{transform:none!important}}
 /* team: the name opens the partner page; the whole card is the hit area */
@@ -156,8 +156,6 @@ html.lm-js [data-reveal=timeline]:not([data-in])>span:last-child{transform:scale
 /* clients: 10 logos, two rows of five; two a row on phones */
 .lm-logos{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:640px){.lm-logos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* review marker: a red dot after any copy still to be replaced (set todo: true on the item). Remove before launch. */
-.lm-todo{display:inline-block;width:12px;height:12px;margin-left:10px;border-radius:999px;background:#E5141B;box-shadow:0 0 0 3px rgba(229,20,27,.25);vertical-align:middle}
 /* each cell holds three clients; JS sets data-i (showing) and data-p (leaving). The leaving face tips back,
    then the next one swings down into place. Without JS the first face shows. */
 .lm-flip{position:relative;overflow:hidden;perspective:600px}
@@ -242,7 +240,6 @@ html.lm-js .lm-hide-m[data-reveal]{transform-origin:center}
 .lm-email{display:block !important;padding:12px 0 !important;font-size:13px !important;line-height:20px !important}
 .lm-email-full{display:none}
 .lm-email-short{display:inline-flex;align-items:center;gap:6px}
-footer address br{display:none}
 .lm-stats{flex-direction:column !important;gap:20px !important}
 .lm-stat-n{font-size:44px !important}
 .lm-foot-nav{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
@@ -269,12 +266,6 @@ footer address br{display:none}
 .lm-svc-ico{display:none;flex:none;margin-top:calc((var(--svc-lh) - 18px) / 2);transition:transform 200ms var(--ease-out)}
 .lm-svc-d{grid-column:2;grid-row:1 / 6;align-self:start;display:flex;flex-direction:column;gap:16px;transition:opacity 300ms ease,visibility 0s linear 0s}
 .lm-svc-d[data-s=off]{opacity:0;visibility:hidden;transition:opacity 200ms ease,visibility 0s linear 200ms}
-/* review-only switch: a small dot at the image's top right flips between the original (hollow) and new (filled) illustrations; remove before launch */
-.lm-illo-dot{position:absolute;top:8px;right:8px;z-index:1;width:28px;height:28px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.lm-illo-dot::before{content:"";width:12px;height:12px;border-radius:999px;box-sizing:border-box;border:2px solid #1B181A;background:#FC4E2B;transition:background-color 160ms ease,transform 160ms ease}
-.lm-illo-dot[data-v=old]::before{background:transparent}
-.lm-illo-dot:active::before{transform:scale(.85)}
-.lm-illo-dot:focus-visible{outline:2px solid #1B181A;outline-offset:0;border-radius:999px}
 .lm-svc-art{position:relative;aspect-ratio:4 / 3;border-radius:8px;overflow:hidden;background:var(--lm-tint);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
 .lm-svc-art img{width:92%;height:92%;object-fit:contain;display:block;transition:transform 450ms var(--ease-out)}
 .lm-svc-d[data-s=off] .lm-svc-art img{transform:scale(.96) translateY(6px)}
@@ -440,7 +431,6 @@ section[id]{scroll-margin-top:72px}
           </button>
           <div class="lm-svc-d" id="{{s.pid}}" data-s="{{s.state}}">
             <div class="lm-svc-art">
-              <button type="button" class="lm-illo-dot" data-v="{{s.illoV}}" aria-label="{{s.illoLabel}}" title="{{s.illoLabel}}" onClick="{{s.illoToggle}}"></button>
               <img src="{{s.img}}" alt="{{s.alt}}" width="450" height="450" loading="lazy">
             </div>
             <p class="lm-svc-desc">{{s.desc}}</p>
@@ -526,7 +516,7 @@ section[id]{scroll-margin-top:72px}
         <div style="border-bottom: 1px solid rgba(255,255,255,.35)">
           <button type="button" class="lm-step-btn" onClick="{{st.toggle}}" aria-expanded="{{st.expanded}}" style="width: 100%; min-height: 88px; display: flex; align-items: center; gap: 32px; padding: 20px 0; background: transparent; border: 0; color: #FFFFF4; text-align: left; font: inherit; cursor: pointer">
             <span style="font-size: 14px; font-weight: 500; color: #FC4E2B; width: 28px; font-variant-numeric: tabular-nums">{{st.num}}</span>
-            <span style="flex: 1; font-size: clamp(20px, 2vw, 26px); line-height: 1.25; font-weight: 450; letter-spacing: -0.015em">{{st.title}}<sc-if value="{{st.todo}}" hint-placeholder-val="{{false}}"><span class="lm-todo" title="Placeholder: replace before launch" aria-hidden="true"></span></sc-if></span>
+            <span style="flex: 1; font-size: clamp(20px, 2vw, 26px); line-height: 1.25; font-weight: 450; letter-spacing: -0.015em">{{st.title}}</span>
             <span style="{{st.iconWrap}}">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="{{st.chev}}"><path d="M12 5v14M5 12h14"></path></svg>
             </span>
@@ -548,7 +538,7 @@ section[id]{scroll-margin-top:72px}
 <!-- TRACK RECORD STATEMENT (where the testimonials were) -->
 <section id="capabilities" class="lm-sec" aria-labelledby="lm-cap-h" style="padding: 128px 0">
   <div style="max-width: 1248px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
-    <h2 id="lm-cap-h" class="lm-h2" style="margin: 0 auto; text-align: center; max-width: 980px; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.12; font-weight: 450; letter-spacing: -0.03em; text-wrap: balance">Four partners. <span class="lm-sig">100 years</span> of combined search experience. <span class="lm-sig">89 CXO placements</span> across <span class="lm-rot" aria-hidden="true"><span class="lm-rot-in"><span>Technology.</span><span>Financial Services.</span><span>Healthcare.</span><span>Pharma &amp; Life Sciences.</span><span>Manufacturing.</span><span>Consumer &amp; Retail.</span><span>Energy &amp; Infrastructure.</span><span>Private Equity.</span><span>Technology.</span></span></span><span class="lm-sr">technology, financial services, healthcare, pharma and life sciences, manufacturing, consumer and retail, energy and infrastructure, and private equity.</span></h2>
+    <h2 id="lm-cap-h" class="lm-h2" style="margin: 0 auto; text-align: center; max-width: 980px; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.12; font-weight: 450; letter-spacing: -0.03em; text-wrap: balance">Four partners. <span class="lm-sig">100+ years</span> of combined search experience. <span class="lm-sig">89 CXO placements</span> across <span class="lm-rot" aria-hidden="true"><span class="lm-rot-in"><span>Technology.</span><span>Financial Services.</span><span>Healthcare.</span><span>Pharma &amp; Life Sciences.</span><span>Manufacturing.</span><span>Consumer &amp; Retail.</span><span>Energy &amp; Infrastructure.</span><span>Private Equity.</span><span>Technology.</span></span></span><span class="lm-sr">technology, financial services, healthcare, pharma and life sciences, manufacturing, consumer and retail, energy and infrastructure, and private equity.</span></h2>
     <div class="lm-cta-row lm-cta-c" style="margin-top: 56px">
       <p>Hiring a leader in one of these sectors?</p>
       <a class="lm-cta-btn lm-primary lm-full" href="#contact">Tell us about the role<svg width="36" height="12" viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5"></path></svg></a>
@@ -566,7 +556,7 @@ section[id]{scroll-margin-top:72px}
     <div class="lm-team" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px">
       <article style="border-radius: 8px; overflow: hidden; background: #1B181A; display: flex; flex-direction: column">
         <div class="lm-team-media" style="aspect-ratio: 4 / 5; position: relative; overflow: hidden; background: var(--lm-ph)">
-          <img class="lm-team-photo" src="./assets/partner-lakshmi.png" alt="Lakshmi Prasanna" width="360" height="288" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block">
+          <img class="lm-team-photo" src="./assets/partner-lakshmi.jpg" alt="Lakshmi Prasanna" width="960" height="960" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block">
           <img class="lm-team-illo" src="./assets/partner-lakshmi-illustration.svg" alt="" width="757" height="921" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #FFFFF4; display: block">
         </div>
         <div class="lm-team-info" style="padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 4px">
@@ -580,8 +570,8 @@ section[id]{scroll-margin-top:72px}
       </article>
       <article style="border-radius: 8px; overflow: hidden; background: #1B181A; display: flex; flex-direction: column">
         <div class="lm-team-media" style="aspect-ratio: 4 / 5; position: relative; overflow: hidden; background: var(--lm-ph)">
-          <img class="lm-team-photo" src="./assets/partner-monika.png" alt="Monika Pathak" width="360" height="288" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block">
-          <img class="lm-team-illo" src="./assets/partner-monika-illustration.svg" alt="" width="827" height="764" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #FFFFF4; display: block">
+          <img class="lm-team-photo" src="./assets/partner-monika.jpg" alt="Monika Pathak" width="960" height="960" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block">
+          <img class="lm-team-illo" src="./assets/partner-monika-illustration.svg" alt="" width="999" height="817" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #FFFFF4; display: block">
         </div>
         <div class="lm-team-info" style="padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 4px">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
@@ -594,7 +584,7 @@ section[id]{scroll-margin-top:72px}
       </article>
       <article style="border-radius: 8px; overflow: hidden; background: #1B181A; display: flex; flex-direction: column">
         <div class="lm-team-media" style="aspect-ratio: 4 / 5; position: relative; overflow: hidden; background: var(--lm-ph)">
-          <img class="lm-team-photo" src="./assets/partner-saba.png" alt="Saba Alam" width="360" height="288" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block">
+          <img class="lm-team-photo" src="./assets/partner-saba.jpg" alt="Saba Alam" width="960" height="960" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block">
           <img class="lm-team-illo" src="./assets/partner-saba-illustration.svg" alt="" width="878" height="901" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #FFFFF4; display: block">
         </div>
         <div class="lm-team-info" style="padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 4px">
@@ -608,7 +598,7 @@ section[id]{scroll-margin-top:72px}
       </article>
       <article style="border-radius: 8px; overflow: hidden; background: #1B181A; display: flex; flex-direction: column">
         <div class="lm-team-media" style="aspect-ratio: 4 / 5; position: relative; overflow: hidden; background: var(--lm-ph)">
-          <img class="lm-team-photo" src="./assets/partner-panini.png" alt="Panini Balaji" width="360" height="288" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block">
+          <img class="lm-team-photo" src="./assets/partner-panini.jpg" alt="Panini Balaji" width="960" height="960" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block">
           <img class="lm-team-illo" src="./assets/partner-panini-illustration.svg" alt="" width="772" height="849" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #FFFFF4; display: block">
         </div>
         <div class="lm-team-info" style="padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 4px">
@@ -645,7 +635,7 @@ section[id]{scroll-margin-top:72px}
         <div style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 14px; font-weight: 500; color: #6B6B70">Chapter one</span>
           <h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 450; letter-spacing: -0.02em; color: #1B181A">It started long before the name</h3>
-          <p style="margin: 0; font-size: 16px; line-height: 25px; color: #3A3A3F">Our story began years before Leadership Mavericks came into being. Having worked together on leadership searches, we developed a mutual respect for each other's approach to work. Though our careers took us in different directions, a shared professional philosophy brought us back together to build something of our own.</p>
+          <p style="margin: 0; font-size: 16px; line-height: 25px; color: #3A3A3F">Our story began years before Leadership Mavericks came into being. Having worked together on leadership searches in 2004, we developed a mutual respect for each other's approach to work. Though our careers took us in different directions, a shared professional philosophy brought us back together to build something of our own.</p>
         </div>
       </li>
       <li style="display: flex; flex-direction: column; gap: 24px">
@@ -724,7 +714,7 @@ section[id]{scroll-margin-top:72px}
           <a class="lm-foot" href="#contact" style="color: #D8D5C9; text-decoration: none; font-size: 15px; padding: 10px 0">Contact Us</a>
           <a class="lm-foot" href="https://in.linkedin.com/company/leadership-mavericks" target="_blank" rel="noopener" style="color: #D8D5C9; text-decoration: none; font-size: 15px; padding: 10px 0; display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"></path></svg>LinkedIn<span class="lm-sr"> (opens in a new tab)</span></a>
         </nav>
-        <address style="font-style: normal; font-size: 15px; line-height: 24px; color: #D8D5C9">Flat No. 99, Educational CGHS, Medha Apartments, <br>Mayur Vihar-Phase 1 Extension, New Delhi - 110091</address>
+        <address style="font-style: normal; font-size: 15px; line-height: 24px; color: #D8D5C9; max-width: 400px; text-wrap: pretty">Reach out to our partners in person in Delhi | Bangalore | Any place with Potential | Works Globally.</address>
       </div>
     </div>
     <div style="border-top: 1px solid rgba(255,255,255,.3); padding-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #A9A497">
@@ -739,25 +729,18 @@ section[id]{scroll-margin-top:72px}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { svc: 0, open: 0, menu: false, sent: false, illo: 'new' };
+    this.state = { svc: 0, open: 0, menu: false, sent: false };
   }
   renderVals() {
     const svcData = [
-      { name: 'Executive Search', icon: './assets/icon-executive-search.svg', href: './services.html#executive-search', cta: 'Explore executive search', best: 'Best when you know the role and what it needs to deliver.', desc: 'We work closely with you to understand not just the role, but the business, its ambitions and the kind of leadership it needs. Our partner-led approach brings experienced judgement to every search. We stay involved from the first conversation to the final choice.', imgOld: './assets/service-executive-search.svg', altOld: 'Illustration of a skateboarder carrying a large box at speed', img: './assets/service-executive-search-v2.svg', alt: 'Illustration of a gloved hand holding a magnifying glass over a line of people, singling out one leader' },
-      { name: 'Market Mapping', icon: './assets/icon-market-mapping.svg', href: './services.html#market-mapping', cta: 'Explore market mapping', best: 'Best when you’re planning a hire, building a new function or entering a new market.', desc: 'We help you understand the talent landscape before you make your decision. Who is out there, where the talent sits, what the market looks like and what it will take to attract the right people.', imgOld: './assets/service-market-mapping.svg', altOld: 'Illustration of a box striding forward on long blue legs', img: './assets/service-market-mapping-v2.svg', alt: 'Illustration of a folded map with clusters of people, a dotted route to a pin and a compass' },
-      { name: 'Bespoke Consulting', icon: './assets/icon-bespoke-consulting.svg', href: './services.html#bespoke-consulting', cta: 'Explore bespoke consulting', best: 'Best when bringing clarity to decisions that shape your business', desc: 'We work with you to shape roles, rethink structures and build succession plans, identify future leadership needs, that make sense for where your business is headed.', imgOld: './assets/service-bespoke-consulting.svg', altOld: 'Illustration of a person juggling rings and shapes', img: './assets/service-bespoke-consulting-v2.svg', alt: 'Illustration of a hand lowering an orange box into the empty slot of an organisation chart, beside a tape measure' },
-      { name: 'Diversity & Niche Searches', icon: './assets/icon-diversity-niche.svg', href: './services.html#diversity-niche', cta: 'Explore diversity and niche searches', best: 'Best when finding the right person means looking differently', desc: 'We reach into different talent pools to bring diverse perspectives and hard-to-find expertise into the conversation from the very start.\nWhether it\'s a rare skill set, an unconventional career path or a different leadership perspective, we know how to look beyond the obvious.', imgOld: './assets/service-diversity.svg', altOld: 'Illustration of a woman on a stepladder looking through binoculars', img: './assets/service-diversity-v2.svg', alt: 'Illustration of a row of identical chess pawns and one orange crowned piece stepping out of line' }
+      { name: 'Executive Search', icon: './assets/icon-executive-search.svg', href: './services.html#executive-search', cta: 'Explore executive search', best: 'Best when you know the role and what it needs to deliver.', desc: 'We work closely with you to understand not just the role, but the business, its ambitions and the kind of leadership it needs. Our partner-led approach brings experienced judgement to every search. We stay involved from the first conversation to the final choice.', img: './assets/service-executive-search-v2.svg', alt: 'Illustration of two colleagues at a laptop, one pointing to a magnifying glass that singles out one candidate profile among several' },
+      { name: 'Market Mapping', icon: './assets/icon-market-mapping.svg', href: './services.html#market-mapping', cta: 'Explore market mapping', best: 'Best when you’re planning a hire, building a new function or entering a new market.', desc: 'We help you understand the talent landscape before you make your decision. Who is out there, where the talent sits, what the market looks like and what it will take to attract the right people.', img: './assets/service-diversity.svg', alt: 'Illustration of a woman on a stepladder looking through binoculars' },
+      { name: 'Bespoke Consulting', icon: './assets/icon-bespoke-consulting.svg', href: './services.html#bespoke-consulting', cta: 'Explore bespoke consulting', best: 'Best when bringing clarity to decisions that shape your business', desc: 'We work with you to shape roles, rethink structures and build succession plans, identify future leadership needs, that make sense for where your business is headed.', img: './assets/service-bespoke-consulting-v2.svg', alt: 'Illustration of two people talking at a desk beneath a target and checklist, a light bulb and a rising chart' },
+      { name: 'Diversity & Niche Searches', icon: './assets/icon-diversity-niche.svg', href: './services.html#diversity-niche', cta: 'Explore diversity and niche searches', best: 'Best when finding the right person means looking differently', desc: 'We reach into different talent pools to bring diverse perspectives and hard-to-find expertise into the conversation from the very start.\nWhether it\'s a rare skill set, an unconventional career path or a different leadership perspective, we know how to look beyond the obvious.', img: './assets/service-market-mapping.svg', alt: 'Illustration of a person juggling rings and shapes' }
     ];
     const svcI = this.state.svc;
-    // Review toggle above the service image: compare the original and new illustrations. Remove before launch.
-    const illoOld = this.state.illo === 'old';
     const services = svcData.map((s, i) => ({
       ...s,
-      img: illoOld ? s.imgOld : s.img,
-      alt: illoOld ? s.altOld : s.alt,
-      illoV: illoOld ? 'old' : 'new',
-      illoLabel: illoOld ? 'Showing original illustration. Switch to new' : 'Showing new illustration. Switch to original',
-      illoToggle: () => this.setState({ illo: illoOld ? 'new' : 'old' }),
       icon: s.icon || './assets/icon-arrow.svg',
       pid: 'lm-svc-' + i,
       rowStyle: 'grid-row:' + (i + 1),
@@ -773,7 +756,7 @@ class Component extends DCLogic {
       { title: 'First, The Right Questions.', body: 'We start by understanding your business, its ambitions and the leadership challenge. This helps us define the mandate beyond the job description and establish what success needs to look like.' },
       { title: 'Know the Terrain. Explore the Detours.', body: 'We look beyond familiar talent pools, exploring relevant sectors and adjacent industries to understand where the right leadership talent sits and where unexpected possibilities may lie.' },
       { title: 'Big Ambitions, Clear Timelines.', body: 'We bring structure, pace and purpose to every search. From initial conversations to final selection, we keep the process moving, decisions clear and all stakeholders aligned.' },
-      { title: 'Your Organisation, Our Responsibility.', todo: true,body: 'Every leadership decision has its own context. We bring an understanding of your business, culture and aspirations to the way we engage, evaluate and recommend talent.' }
+      { title: 'Your Culture, Your Kind of Leader.', body: 'Every leadership decision has its own context. We bring an understanding of your business, culture and aspirations to the way we engage, evaluate and recommend talent.' }
     ];
     const steps = stepData.map((s, i) => {
       const open = this.state.open === i;
@@ -787,21 +770,21 @@ class Component extends DCLogic {
         toggle: () => this.setState({ open: open ? -1 : i })
       };
     });
-    // Client logos: 640x176 PNGs (4x the 160x44 slot) at ./assets/logo-<file>.png.
-    // 30 clients in 10 cells: cell i shows clients i, i+10 and i+20 in turn.
+    // Client logos: 640x176 PNGs (4x the 160x44 slot) at ./assets/logo-<file>.png. Stacked logos (Allegis, Manpower, PlayShifu, Vindhya) are 640x256, shown 64px tall.
+    // 29 clients in 10 cells: cell i shows clients i, i+10 and i+20 in turn. The list wraps, so the last cell ends on client 1.
     // A client with no file yet (null) shows its name as a text wordmark; add the PNG and its file name here to swap it in.
     const clients = [
-      ['nykaa', 'Nykaa'], ['healthify', 'Healthify'], ['82e', '82°E'], ['cubic', 'Cubic'], [null, 'Allegis'],
+      ['nykaa', 'Nykaa'], ['healthify', 'Healthify'], ['82e', '82°E'], ['cubic', 'Cubic'], ['allegis', 'Allegis'],
       ['cohnreznick', 'Cohn Reznick'], ['dreamworks', 'DreamWorks'], ['dentsu', 'Dentsu'], ['jll', 'JLL'], ['teal', 'TEAL'],
-      [null, 'EPAM'], [null, 'Battery Smart'], [null, 'Atqor'], [null, 'Astrika'], [null, 'Enable India'],
-      [null, 'Arkance'], [null, 'Maverick Systems'], [null, 'AIonOS'], [null, 'Lentra'], [null, 'Vindhya'],
-      [null, 'DE Shaw'], [null, 'Parentune'], ['oski-technology', 'Oski Technologies (Now Nvidia)'], [null, 'Infinity Technologies'], [null, 'Coldman'],
-      [null, 'PlayShifu'], [null, 'Colt'], [null, 'Alten'], [null, 'Manpower'], [null, 'Principal Global Services (PGS)']
+      ['epam', 'EPAM'], ['battery-smart', 'Battery Smart'], ['atqor', 'Atqor'], [null, 'Astrika'], [null, 'Enable India'],
+      ['arkance', 'Arkance'], ['maveric', 'Maveric Systems'], ['aionos', 'AIonOS'], ['lentra', 'Lentra'], ['vindhya', 'Vindhya'],
+      [null, 'DE Shaw'], ['parentune', 'Parentune'], ['infinity-labs', 'Infinity Labs'], ['coldman', 'Coldman'],
+      ['playshifu', 'PlayShifu'], ['colt', 'Colt'], [null, 'Alten'], ['manpower', 'Manpower'], ['principal', 'Principal Global Services (PGS)']
     ];
     const logos = clients.slice(0, 10).map((_, i) => {
       const cell = {};
       [0, 1, 2].forEach((k) => {
-        const [f, name] = clients[i + k * 10];
+        const [f, name] = clients[(i + k * 10) % clients.length];
         cell['n' + k] = name;
         cell['s' + k] = f ? './assets/logo-' + f + '.png' : '';
         cell['img' + k] = !!f;
@@ -1021,7 +1004,7 @@ class Component extends DCLogic {
   }
 
   /* Team cards on touch screens: hover never fires, so while the grid is on screen the cards
-     take turns showing their illustration, one person at a time, going clockwise round the grid
+     take turns showing their headshot, one person at a time, going clockwise round the grid
      (row 1 left to right, row 2 right to left). Off for reduced motion. */
   function teamAutoSwap() {
     if (!window.matchMedia('(hover: none), (pointer: coarse)').matches) return;

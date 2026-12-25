@@ -98,6 +98,8 @@ img{display:block;max-width:100%}
 .h2{margin:0;font-size:clamp(34px,3.8vw,52px);line-height:1.08;font-weight:450;letter-spacing:-.03em;text-wrap:balance}
 .p-bio{display:flex;flex-direction:column;gap:24px}
 .p-bio p{margin:0;font-size:19px;line-height:31px;color:var(--ink);max-width:36em;text-wrap:pretty}
+/* short signal-coloured rule between the parts of the bio */
+.p-bio-part::before{content:"";display:block;width:32px;height:2px;margin:4px 0 22px;background:#FC4E2B}
 .p-bio p.lead{font-size:clamp(22px,2vw,26px);line-height:1.45;font-weight:450;letter-spacing:-.012em}
 .p-tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
 .p-tags li{padding:7px 14px;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px var(--signal);font-size:14px;line-height:20px;font-weight:500}
@@ -108,7 +110,7 @@ img{display:block;max-width:100%}
 .p-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .p-card{position:relative;border-radius:8px;overflow:hidden;background:var(--lm-tint);display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform 300ms var(--ease-out)}
 .p-card-media{aspect-ratio:4/3;position:relative;overflow:hidden;background:var(--lm-ph)}
-.p-card-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;transition:transform 400ms var(--ease-out)}
+.p-card-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform 400ms var(--ease-out)}
 /* illustration in a circle, sitting on the photo's bottom edge */
 .p-card-illo{position:absolute;right:16px;bottom:16px;width:76px;aspect-ratio:1;border-radius:999px;background:#FFFFFF;box-shadow:0 0 0 4px var(--paper),0 6px 18px rgba(27,24,26,.16);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform 300ms var(--ease-out)}
 .p-card-illo img{width:86%;height:86%;object-fit:contain;transform:translateY(5%)}
@@ -180,5 +182,4 @@ html.js [data-reveal]:not([data-in]){opacity:0;transform:translateY(20px)}
   .p-cta h2{font-size:40px}
   .f-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
   .f-nav a{display:flex;align-items:center;min-height:44px}
-  address br{display:none}
 }

@@ -2,7 +2,7 @@
 
 Edit the PARTNERS data below and run:  python team/build.py   (from v5/)
 The pages are generated; edits made directly to index.html are overwritten on the next build.
-Bios are written from the partner pages on leadershipmavericks.com/teams/<name>/ (facts only; quotes are verbatim).
+Bios are written from the partner pages on leadershipmavericks.com/teams/<name>/ and rewritten in December 2026, as are the quotes: an introduction, then one paragraph each on the journey, what they do best and what they believe.
 """
 import html
 import pathlib
@@ -14,17 +14,15 @@ HOME = '../../home.html'
 PARTNERS = [
     dict(
         slug='lakshmi-prasanna', first='Lakshmi', name='Lakshmi Prasanna', role='Founding Partner',
-        photo='partner-lakshmi.png', illo=('partner-lakshmi-illustration.svg', 757, 921),
+        photo='partner-lakshmi.jpg', illo=('partner-lakshmi-illustration.svg', 757, 921),
         email='lakshmi@leadershipmavericks.com', phone='+91 99454 48258',
         linkedin='https://www.linkedin.com/in/mavericklakshmi',
-        quote='Being a maverick is mastering your skills to such an extent that you are ready for any challenge.',
+        quote='When I hire a leader, I’m hiring for the business as it is today and for the one it plans to become. The right person changes what an organisation believes it can do.',
         bio=[
-            'Lakshmi is your strategic partner and trusted advisor for succession planning and executive search.',
-            'A career leadership hiring professional, Lakshmi understands the nuances of the industry and has mastered the art of tenaciously pursuing a project to its conclusion.',
-            'She began her career as an entrepreneur and went on to be a part of teams for leading search firms in the industry, such as Korn Ferry International and Heidrick &amp; Struggles. Prior to co-founding Leadership Mavericks, she led the Technology Practice, India, at Stanton Chase.',
-            'It is this journey that has taught her to take the phrase “client delight” to heart. She is the perfect ally in your talent search, particularly skilled at helping organizations set intentional and strategic succession planning goals.',
-            'With over two decades of experience in highly competitive, data-driven executive search environments, Lakshmi has helmed projects for many of the biggest players in the telecom, semiconductor, e-commerce, and hardware industries. Her area of influence has grown to include a diverse range of sectors that go beyond the tech ecosystem.',
-            'Lakshmi has dual degrees in sociology and psychology. She is an alumnus of the Symbiosis Centre for Management and Human Resource Development (SCMHRD).',
+            'Lakshmi is a Founding Partner at Leadership Mavericks and a trusted adviser on executive search and succession planning.',
+            'Lakshmi began as an entrepreneur, then found her calling in leadership hiring. Her career took her through leading search firms, including Korn Ferry International and Heidrick &amp; Struggles, and on to Stanton Chase, where she led the Technology Practice in India. She went on to co-found Leadership Mavericks. Along the way, she has led searches for major companies in telecom, semiconductors, e-commerce and hardware, and her work now extends well beyond technology.',
+            'Succession planning is where Lakshmi stands out. She helps organisations set clear, long-term goals for leadership, then find the people who can meet them. She is also known for her tenacity: once a search begins, she stays with it until the right leader is found.',
+            'Strong organisations plan for leadership before they need it. Lakshmi also believes that how a leader works with people matters as much as what they have achieved, a view shaped by her background in sociology and psychology.',
         ],
         focus=['Succession planning', 'Executive search'],
         previously=['Stanton Chase, Technology Practice India', 'Heidrick &amp; Struggles', 'Korn Ferry International'],
@@ -33,17 +31,15 @@ PARTNERS = [
     ),
     dict(
         slug='monika-pathak', first='Monika', name='Monika Pathak', role='Founding Partner',
-        photo='partner-monika.png', illo=('partner-monika-illustration.svg', 827, 764),
+        photo='partner-monika.jpg', illo=('partner-monika-illustration.svg', 999, 817),
         email='monika@leadershipmavericks.com', phone='+91 98101 39824',
         linkedin='https://www.linkedin.com/in/maverickmonika',
-        quote='As a boutique search firm, our strength is personalized, high-quality search with faster turnaround times.',
+        quote='I evaluate leaders not just by what they have achieved, but by how they think, navigate uncertainty, and enable others to succeed. Their influence extends far beyond the role they are hired for.',
         bio=[
-            'Monika believes that executive searches need to go beyond resumes and interviews.',
-            'With over two decades of experience as a talent advisor, Monika has developed the process of making connections between clients and candidates into an artform. Monika believes that it is difficult to catch the key qualities of a candidate without the trained eye of an executive search expert, particularly while evaluating the attributes of a potential leader. Monika’s strong suit is to helm leadership searches backed by solid evaluation frameworks and data. The talent mapping process demands a high degree of preparation before every assignment.',
-            'Monika is no stranger to the struggles of a Hiring Manager. She has been a client before, while she was heading leadership hiring for Cisco across all business units: Engineering, Sales and Services. Monika was responsible for putting together guideline processes for Cisco’s talent strategy, demand planning and business engagement. This gives her an edge when it comes to balancing the dynamics of the internal hiring process within big conglomerates with the rigour that a thorough executive search demands.',
-            'Prior to Cisco, Monika guided the global technology practice at executive search firms such as Heidrick &amp; Struggles and Stanton Chase. She has worked extensively across a wide range of sectors including IT, IT Services, Telecom, Consulting and E-Commerce.',
-            'Monika is passionate about offering clients a transformative experience and this is why she co-founded Leadership Mavericks. She believes in a hands-on, bespoke and human approach to executive searching. Therefore, she stands by her clients and candidates every step of the way, helping them navigate the delicate balance of the search process.',
-            'Monika has a Bachelor’s Degree in Philosophy from Lady Sriram College, Delhi University.',
+            'Monika is a Founding Partner at Leadership Mavericks, specialising in senior leadership search and talent strategy.',
+            'A philosophy graduate, Monika built her career in executive search, guiding the global technology practice at firms including Heidrick &amp; Struggles and Stanton Chase. She then moved to the client’s side at Cisco, heading leadership hiring across engineering, sales and services and establishing the processes behind its talent strategy. She brought both perspectives with her when she co-founded Leadership Mavericks.',
+            'Monika’s strength is evaluating leaders. Every search is backed by careful preparation, talent mapping and a clear assessment framework. Having been a client herself, she knows the pressure hiring managers face and how to balance a company’s internal process with the rigour a senior search demands. Her work spans IT, telecom, consulting and e-commerce.',
+            'Hiring a leader has to go beyond résumés and interviews. Monika believes in a hands-on, human approach, and in standing by clients and candidates at every step of the decision.',
         ],
         focus=['Leadership search', 'Talent strategy'],
         previously=['Cisco, leadership hiring', 'Heidrick &amp; Struggles, global technology practice', 'Stanton Chase'],
@@ -52,18 +48,15 @@ PARTNERS = [
     ),
     dict(
         slug='saba-alam', first='Saba', name='Saba Alam', role='Senior Partner',
-        photo='partner-saba.png', illo=('partner-saba-illustration.svg', 878, 901),
+        photo='partner-saba.jpg', illo=('partner-saba-illustration.svg', 878, 901),
         email='saba@leadershipmavericks.com', phone='+91 99717 19776',
         linkedin='https://www.linkedin.com/in/noorussaba',
-        quote='To me, being a maverick means being a critical thinker who doesn’t just go with the crowd. When I partner with clients, I don’t go just by my past experiences alone, I let their context guide my strategy, research, outreach and assessments, and also get the courage to go against the grain to find them the right talent.',
+        quote='Every leadership search begins with understanding the business, its evolving context and its ambitions. Finding the right leader often means looking beyond conventional choices.',
         bio=[
-            'Saba believes in the power of connections and can help you find the talent to fuel your vision.',
-            'As a Partner at Leadership Mavericks, Saba is highly sought after for her ability to connect market and macro trends with what could be influencing the client situation, thus helping her find optimal solutions.',
-            'Saba brings her expertise to the start-up and Ed-Tech ecosystem as she is comfortable dealing with the ambiguous; with new worlds and domains. If you have a business venture that is taking its first steps in the world, Saba can help you find your balance. She believes in your vision and has the experience and expertise to help you find the leadership to help your big idea soar.',
-            'She has over two decades of experience in the talent hiring industry including distinguished tenures at Egon Zehnder, LinkedIn Corporation and Heidrick &amp; Struggles, among others.',
-            'A leadership hiring generalist, she has worked in the most eclectic range of sectors—tech and non-tech start-ups, education and social enterprise. She has also worked with clients for varied functional CXO positions, primarily in the finance and human resources functions.',
-            'At her core, Saba wants to see others succeed—clients, candidates, colleagues and ultimately civil society. This drives her desire to be a detail-oriented, deep-diver, who unearths key insights that can help transform your executive search.',
-            'Saba has completed her Bachelor’s degree in Commerce and her Master’s degree in Business Administration from Devi Ahilya Vishwavidhyalaya, Indore.',
+            'Saba is a Senior Partner at Leadership Mavericks, helping founders and established organisations hire the leaders who can take their vision forward.',
+            'With degrees in commerce and business administration, Saba built her career in the talent industry, with tenures at Egon Zehnder, LinkedIn and Heidrick &amp; Struggles. That path gave her a broad view of leadership hiring. Today she works with start-ups in technology and beyond, with education and social enterprise, and on CXO searches, most often in finance and human resources.',
+            'Saba connects what is changing in the market with what is happening inside a company, and turns that into a clear hiring decision. She is at her best when the business is new, the role is still evolving and there is no obvious template to follow. Her close attention to detail brings out insights that others may miss.',
+            'Every client’s context is different, so every search should be too. Saba believes in questioning the popular choice, and in the power of the right connection to help clients, candidates and society move forward.',
         ],
         focus=['CXO hiring in finance and HR', 'Leadership hiring'],
         previously=['Egon Zehnder', 'LinkedIn', 'Heidrick &amp; Struggles'],
@@ -72,17 +65,15 @@ PARTNERS = [
     ),
     dict(
         slug='panini-balaji', first='Panini', name='Panini Balaji', role='Senior Partner',
-        photo='partner-panini.png', illo=('partner-panini-illustration.svg', 772, 849),
+        photo='partner-panini.jpg', illo=('partner-panini-illustration.svg', 772, 849),
         email='panini@leadershipmavericks.com', phone='+91 97409 06487',
         linkedin='https://www.linkedin.com/in/paninibalaji',
-        quote='In a transactional world, I choose relationships. I believe enduring connections are rooted in authenticity, trust, and honest interactions.',
+        quote='For me, leadership search is about more than finding the right person. It is about creating a relationship where both the individual and the organisation have the opportunity to thrive.',
         bio=[
-            'Panini Balaji is a dynamic Talent Evangelist, Diversity and Inclusion advocate, and Connector with 20+ years of experience shaping successful careers and driving organizational growth. From founding and expanding businesses to leading HR departments, Panini’s expertise lies in Talent Spotting, Management, and Retention.',
-            'Passionate about forging genuine connections and fostering positive change, Panini believes in the power of aligning individuals with the right opportunities. Her integrity and authenticity are evident in every interaction, earning trust from both candidates and clients alike.',
-            'During her fourteen-year tenure at Allegis, Panini held various leadership roles, including Head of HR, and played a pivotal role in establishing the executive search brand, Allegis Partners, in India. Now, as a partner with Leadership Mavericks, she continues to leverage her extensive experience to drive impactful talent strategies.',
-            'Panini’s journey from the idyllic streets of Banaras to the dynamic landscape of Silicon Valley in the USA, and finally to the bustling tech hub of Bangalore, has enriched her perspective, enabling seamless collaboration across diverse cultures and environments.',
-            'As someone who grew up in Banaras and is a proud alumna of BHU, Panini is shaped by the timeless essence of the city. Her all-time favourite vacation is to sit by the ghats, savouring a steaming cup of chai, while waiting for the sun to rise.',
-            'With Panini representing you, anticipate personalized attention and strategic support that is tailored to your unique needs and aspirations.',
+            'Panini is a Senior Partner at Leadership Mavericks, helping organisations find, develop and retain the leaders they need to grow.',
+            'Panini’s journey runs from Varanasi, where she grew up and studied at Banaras Hindu University (BHU), to Silicon Valley and then Bangalore. She has founded and expanded businesses, and held several leadership roles at Allegis, including Head of HR. There she also played a central part in establishing the executive search brand Allegis Partners in India.',
+            'Panini has a gift for spotting talent and for understanding where it will thrive. Having led HR from within, she looks beyond the appointment itself: how a leader will settle in, build a team and grow with the organisation. She also helps clients broaden their view of where good leaders can be found.',
+            'Lasting careers and strong organisations are built on trust. Panini believes in honest relationships, in diversity and inclusion, and in matching people with the right opportunity. Her favourite holiday is still a cup of chai by the ghats, waiting for the sunrise.',
         ],
         focus=['Talent spotting', 'Management &amp; retention', 'Diversity &amp; inclusion'],
         previously=['Allegis, Head of HR', 'Allegis Partners India', 'Silicon Valley, USA'],
@@ -107,7 +98,10 @@ def page(p):
     illo, iw, ih = p['illo']
     others = [o for o in PARTNERS if o['slug'] != p['slug']]
     lead = ' class="lead"'
-    bio = ''.join(f'<p{lead if i == 0 else ""} data-reveal style="--d:{i}">{t}</p>' for i, t in enumerate(p['bio']))
+    bio = ''.join(
+        f'<p{lead} data-reveal style="--d:0">{t}</p>' if i == 0
+        else f'<div class="p-bio-part" data-reveal style="--d:{i}"><p>{t}</p></div>'
+        for i, t in enumerate(p['bio']))
     tags = ''
     if p['sectors']:
         tags = (f'<div data-reveal style="--d:{len(p["bio"])}"><h3 class="sr">Sectors</h3>'
@@ -115,12 +109,12 @@ def page(p):
     cards = ''.join(f'''
       <a class="p-card" href="../{o['slug']}/index.html" data-reveal style="--d:{i}">
         <div class="p-card-media">
-          <img class="p-card-photo" src="{A}{o['photo']}" alt="" width="360" height="288" loading="lazy">
+          <img class="p-card-photo" src="{A}{o['photo']}" alt="" width="960" height="960" loading="lazy">
           <span class="p-card-illo"><img src="{A}{o['illo'][0]}" alt="" width="{o['illo'][1]}" height="{o['illo'][2]}" loading="lazy"></span>
         </div>
         <div class="p-card-info"><div><h3>{o['name']}</h3><p>{o['role']}</p></div>{OUT18}</div>
       </a>''' for i, o in enumerate(others))
-    desc = f"{p['name']}, {p['role']} at Leadership Mavericks. " + html.unescape(p['bio'][0]).split('. ')[0].rstrip('.') + '.'
+    desc = html.unescape(p['bio'][0])
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -172,7 +166,7 @@ def page(p):
   <div class="wrap p-head-in">
     <nav aria-label="Breadcrumb"><p class="p-crumb rise" style="--d:0ms"><a href="{HOME}#team">The Mavericks</a><span aria-hidden="true">/</span><span aria-current="page">{p['name']}</span></p></nav>
     <div class="p-portrait rise" style="--d:60ms">
-      <div class="p-portrait-disc"><img src="{A}{p['photo']}" alt="Photo of {p['name']}" width="360" height="288"></div>
+      <div class="p-portrait-disc"><img src="{A}{p['photo']}" alt="Photo of {p['name']}" width="960" height="960"></div>
       <div class="p-avatar"><img src="{A}{illo}" alt="" width="{iw}" height="{ih}"></div>
     </div>
     <div class="rise" style="--d:120ms">
@@ -215,20 +209,20 @@ def page(p):
   </div>
 </section>
 
-<section class="p-others" aria-labelledby="others-h">
-  <div class="wrap">
-    <h2 id="others-h" class="h2" data-reveal>The Other Mavericks</h2>
-    <div class="p-cards">{cards}
-    </div>
-  </div>
-</section>
-
 <section class="p-cta" aria-labelledby="cta-h">
   <h2 id="cta-h" data-reveal>Ready To Look Beyond The Obvious?</h2>
   <p data-reveal style="--d:1">Tell {p['first']} about the role. The partner who takes your brief runs your search.</p>
   <div class="p-actions" data-reveal style="--d:2">
     <a class="btn btn-ink" href="mailto:{p['email']}">Email {p['first']}{ARROW}</a>
     <a class="btn btn-line" href="{tel}">Call {p['phone']}</a>
+  </div>
+</section>
+
+<section class="p-others" aria-labelledby="others-h">
+  <div class="wrap">
+    <h2 id="others-h" class="h2" data-reveal>The Other Mavericks</h2>
+    <div class="p-cards">{cards}
+    </div>
   </div>
 </section>
 </main>
@@ -247,7 +241,7 @@ def page(p):
           <a href="{HOME}#contact">Contact Us</a>
           <a href="https://in.linkedin.com/company/leadership-mavericks" target="_blank" rel="noopener" class="f-li">{LI}LinkedIn<span class="sr"> (opens in a new tab)</span></a>
         </nav>
-        <address>Flat No. 99, Educational CGHS, Medha Apartments, <br>Mayur Vihar-Phase 1 Extension, New Delhi - 110091</address>
+        <address>Reach out to our partners in person in Delhi | Bangalore | Any place with Potential | Works Globally.</address>
       </div>
     </div>
     <div class="f-base"><span>© 2026 Leadership Mavericks</span><span>Executive search. Independent thinking.</span></div>
